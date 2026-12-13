@@ -1,0 +1,67 @@
+:root{--bg:#0c1322;--pn:rgba(12,19,34,.92);--gd:#f2b632;--tx:#e8ecf5;--rd:#ff4d5e;--gn:#4be08a;--cy:#38d6ff;--bt:rgba(15,25,45,.8);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:'Exo 2',system-ui,sans-serif;color:var(--tx)}
+#c{position:fixed;inset:0;width:100%;height:100%}
+#look{position:fixed;inset:0;z-index:1}
+.h{position:fixed;z-index:2;pointer-events:none}
+.b{position:fixed;z-index:3;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:var(--bt);color:var(--tx);font:700 20px 'Exo 2',system-ui;display:grid;place-items:center;padding:0}
+#mm{left:calc(10px + env(safe-area-inset-left));top:calc(8px + env(safe-area-inset-top));width:84px;height:84px;border-radius:50%;border:2px solid var(--gd);background:rgba(10,16,32,.8)}
+#top{left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--bt);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:5px 14px;font-weight:700;font-size:14px;display:flex;gap:12px;white-space:nowrap}
+#tm{color:var(--gd)}#en{color:var(--rd);font-style:normal}
+#shopb{right:calc(60px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));width:42px;height:42px;color:var(--gn)}
+#pausb{right:calc(10px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));width:42px;height:42px}
+#insp{left:calc(104px + env(safe-area-inset-left));top:calc(8px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%}
+#feed{right:calc(10px + env(safe-area-inset-right));top:calc(58px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:3px;align-items:flex-end;font-size:12px;font-weight:700}
+#feed div{background:var(--bt);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:2px 8px;color:var(--gd)}
+#joy{left:calc(18px + env(safe-area-inset-left));bottom:calc(58px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.07);border:2px solid rgba(242,182,50,.45)}
+#knob{width:54px;height:54px;border-radius:50%;background:radial-gradient(#ffd56a,#e0a21e);box-shadow:0 0 14px rgba(242,182,50,.5);pointer-events:none}
+#st{left:calc(10px + env(safe-area-inset-left));bottom:calc(8px + env(safe-area-inset-bottom));background:var(--bt);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:5px 10px;font-weight:800;font-size:15px;display:flex;gap:12px}
+#st i{font-style:normal}
+#wb{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;z-index:3}
+#wb button{border:1px solid rgba(255,255,255,.12);background:var(--bt);color:var(--tx);font:700 13px 'Exo 2',system-ui;border-radius:9px;padding:7px 11px}
+#wb button.on{background:var(--gd);color:#17130a}
+#am{color:var(--gd)}#am.z{color:var(--rd)}
+#fire{right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:92px;height:92px;border-radius:50%;background:radial-gradient(#ffd56a,#e0a21e);color:#251b05;font-size:36px;border:0;box-shadow:0 0 22px rgba(242,182,50,.45)}
+#sco{right:calc(122px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%}
+#crb,#jmp,#rel{width:52px;height:52px;bottom:calc(128px + env(safe-area-inset-bottom))}
+#crb{right:calc(130px + env(safe-area-inset-right))}#jmp{right:calc(72px + env(safe-area-inset-right))}#rel{right:calc(14px + env(safe-area-inset-right))}
+#xh{left:50%;top:50%;width:0;height:0;--g:6px}
+#xh i{position:absolute;background:#fff;box-shadow:0 0 2px #000}
+#xh .v{width:2px;height:7px;left:-1px}#xh .hh{width:7px;height:2px;top:-1px}
+#hm{left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;font-weight:800;color:var(--rd);opacity:0}
+#dm{inset:0;background:radial-gradient(transparent 40%,rgba(255,0,30,.55));opacity:0}
+#scp{inset:0;background:radial-gradient(circle at 50% 50%,transparent 26vh,#000 26.4vh);display:none}
+#scp:before,#scp:after{content:"";position:absolute;background:#000}
+#scp:before{left:0;right:0;top:50%;height:1px}#scp:after{top:0;bottom:0;left:50%;width:1px}
+#ban{left:50%;top:32%;transform:translate(-50%,-50%);text-align:center;background:var(--pn);border:1px solid var(--gd);border-radius:14px;padding:12px 28px;opacity:0;transition:opacity .3s}
+#ban b{display:block;font-size:26px;color:var(--cy);font-weight:800}#ban span{font-size:14px}
+.ov{position:fixed;inset:0;z-index:10;display:none}
+.ov.on{display:flex}
+#menu{background:linear-gradient(90deg,rgba(8,13,26,.92) 20%,rgba(8,13,26,.2));align-items:center;padding:0 7vw}
+#menu h1{margin:0;font-size:clamp(40px,9vw,76px);font-weight:800;letter-spacing:.02em;line-height:1}
+#menu p{margin:6px 0 22px;color:#aab4cc;font-size:15px;max-width:340px}
+.g{background:var(--gd);color:#17130a;border:0}
+.btn{display:block;width:min(340px,80vw);margin:0 0 9px;padding:13px;border-radius:12px;font:800 17px 'Exo 2',system-ui;border:1px solid rgba(242,182,50,.5);background:var(--pn);color:var(--tx)}
+.btn.g{background:var(--gd);color:#17130a}.btn.r{color:var(--rd);border-color:rgba(255,77,94,.5)}
+#pz{background:rgba(5,9,18,.7);align-items:center;justify-content:center}
+#pz div{background:var(--pn);border:1px solid var(--gd);border-radius:16px;padding:20px}
+#pz h2{margin:0 0 4px;text-align:center;color:var(--gd)}
+#pz small{display:block;text-align:center;margin-bottom:12px;color:#aab4cc}
+#shop{align-items:stretch}
+#sp{width:min(440px,62vw);background:var(--pn);border-right:1px solid var(--gd);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+#sp header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:800;font-size:19px}
+#sm{color:var(--gn)}
+#sx{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:var(--bt);color:var(--tx);font-size:16px}
+#sl,#sl *{touch-action:pan-y}#sl{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+#sl h4{margin:8px 0 2px;font-size:12px;color:#8e9ab5;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font-weight:700;font-size:14px}
+.row small{display:block;color:#8e9ab5;font-weight:500;font-size:11px}
+.row.on{border-color:var(--gd);background:rgba(242,182,50,.1)}
+.row.own em{color:var(--gn)}
+.row em{font-style:normal;color:var(--gn)}
+#sk{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+#sk i{width:34px;height:22px;border-radius:6px;border:2px solid transparent}
+#sk i.on{border-color:#fff}
+#sn{font-size:12px;color:var(--gd);margin-bottom:6px;font-weight:700}
+#sb{padding:12px;border-radius:11px;font:800 16px 'Exo 2',system-ui;border:0;background:var(--gd);color:#17130a}
+#sb:disabled{background:#3a3f4e;color:#8e9ab5}
