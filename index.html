@@ -3,6 +3,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&subset=cyrillic&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c1322">
+<link rel="icon" href="icon-192.png">
 </head><body>
 <canvas id="c"></canvas><div id="look"></div>
 <div id="scp" class="h"></div><div id="dm" class="h"></div>
@@ -33,4 +36,6 @@
 <script src="js/weapon3d.js"></script>
 <script src="js/play.js"></script>
 <script src="js/ui.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body></html>
+
