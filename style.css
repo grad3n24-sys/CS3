@@ -65,3 +65,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:'Exo 
 #sn{font-size:12px;color:var(--gd);margin-bottom:6px;font-weight:700}
 #sb{padding:12px;border-radius:11px;font:800 16px 'Exo 2',system-ui;border:0;background:var(--gd);color:#17130a}
 #sb:disabled{background:#3a3f4e;color:#8e9ab5}
+.mp{display:flex;gap:6px;width:min(340px,80vw);margin:0 0 9px}
+.mp button{flex:1;padding:10px 4px;border-radius:10px;border:1px solid rgba(242,182,50,.5);background:var(--pn);color:var(--tx);font:700 13px 'Exo 2',system-ui}
+.mp button.on{background:var(--gd);color:#17130a}
+#sens{touch-action:pan-x}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(transparent 55%,rgba(0,0,0,.4))}
+
