@@ -23,10 +23,23 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Нарисовать иконку, если файла нет
+        run: |
+          sudo apt-get install -y imagemagick
+          if [ ! -f icon-512.png ]; then
+            convert -size 512x512 xc:'#0c1322' -fill none -stroke '#f2b632' -strokewidth 16 \
+              -draw 'circle 256,256 256,106' \
+              -draw 'line 256,56 256,176' -draw 'line 256,336 256,456' \
+              -draw 'line 56,256 176,256' -draw 'line 336,256 456,256' \
+              -fill '#f2b632' -stroke none -draw 'circle 256,256 256,238' \
+              icon-512.png
+          fi
+
       - name: Подготовить веб-файлы
         run: |
           mkdir www
-          cp index.html style.css manifest.json sw.js icon-192.png icon-512.png www/
+          cp index.html style.css manifest.json sw.js www/
+          cp icon-*.png www/ || true
           cp -r js www/js
           curl -L -o www/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' www/index.html
@@ -46,7 +59,6 @@ jobs:
 
       - name: Иконка приложения
         run: |
-          sudo apt-get install -y imagemagick
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
             n=${d%%:*}
