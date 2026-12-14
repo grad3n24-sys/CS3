@@ -33,4 +33,17 @@ function vmUpdate(dt){const w=W[shopOpen?sel:cur()];if(shopOpen&&vm.id!=sel){sho
  else if(n=='s1'){px-=.55*s;rz-=1.2*s;ry+=1*s;pz-=.12*s}
  else if(n=='s2'){px+=.1*s;py-=.05*s;rz+=1.1*s;ry-=.9*s;rx-=.4*s;pz-=.1*s}
  else if(n=='st'){pz-=.55*s;rx-=.35*s;py+=.03*s}
- else if(n=='ins'){if(w.k){if(w.ins==0){rx-=e*TAU*2;py+=.07*s;pz+=.08*s}else if(w.ins==1){ry+=e*TAU;rz+=.5*s;px-=.08*s}else
+ else if(n=='ins'){if(w.k){if(w.ins==0){rx-=e*TAU*2;py+=.07*s;pz+=.08*s}else if(w.ins==1){ry+=e*TAU;rz+=.5*s;px-=.08*s}else{rx+=e*TAU*3;rz+=.9*s;py+=.05*s;pz+=.06*s}}else{ry+=.9*s;rz+=.55*s;px-=.1*s;rx+=.15*s}}
+ const b=base(w);let sc_=b[6];
+ if(shopOpen){const q=w.k?2:1;VM.position.set(.62+px*q,-.02+py*q,-.8+pz*q);VM.rotation.set(.15+rx,clock*.7+ry,rz);VM.scale.setScalar(w.k?2.6:w.s?1.9:1.15)}
+ else{VM.position.set(b[0]+px,b[1]+py,b[2]+pz);VM.rotation.set(b[3]+rx,b[4]+ry,b[5]+rz);VM.scale.setScalar(sc_)}
+ if(vm.m&&vm.m.userData.f){vm.m.userData.f.visible=flT>0;vm.m.userData.f.rotation.z=R()*TAU}
+ fll.intensity=flT>0?2.5:0;flT-=dt;
+ VM.visible=state!='menu'||shopOpen?!(scoped&&W[cur()].z>1.5&&!shopOpen):0}
+/* ---------- эффекты ---------- */
+const v1=new T.Vector3(),v2=new T.Vector3();
+function tracer(a,b,c=0xffe08a){const l=a.distanceTo(b),q=new T.Mesh(new T.BoxGeometry(.012,.012,l),new T.MeshBasicMaterial({color:c,transparent:true}));q.position.copy(a).add(b).multiplyScalar(.5);q.lookAt(b);sc.add(q);fx.push({o:q,t:.07,l:.07})}
+function spark(p,c){const q=new T.Mesh(new T.SphereGeometry(.07,6,6),new T.MeshBasicMaterial({color:c,transparent:true}));q.position.copy(p);sc.add(q);fx.push({o:q,t:.15,l:.15})}
+function feed(t){const d=document.createElement('div');d.textContent=t;$('feed').appendChild(d);setTimeout(()=>d.remove(),4000)}
+let banT;function banner(a,b){$('bt1').textContent=a;$('bt2').textContent=b||'';$('ban').style.opacity=1;clearTimeout(banT);banT=setTimeout(()=>$('ban').style.opacity=0,2600)}
+
