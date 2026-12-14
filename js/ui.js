@@ -34,9 +34,9 @@ $('pm').onclick=()=>{$('pz').classList.remove('on');paused=0;state='menu';bots.f
 const _cs=closeShop;closeShop=function(){_cs();if(state!='menu'){paused=0}};$('sx').onclick=closeShop;
 /* ---------- управление ---------- */
 let lk=null;const L=$('look'),sensV=()=>+$('sens').value*.0009;
-L.addEventListener('pointerdown',e=>{if(paused||shopOpen||state=='menu')return;if(e.pointerType=='mouse'){if(!document.pointerLockElement){L.requestPointerLock&&L.requestPointerLock();return}if(e.button==2){scoped=!scoped;return}fireHeld=1;fireEdge=1}else if(!lk){lk={id:e.pointerId,x:e.clientX,y:e.clientY};L.setPointerCapture(e.pointerId)}});
-L.addEventListener('pointermove',e=>{if(lk&&e.pointerId==lk.id){P.yaw-=(e.clientX-lk.x)*sensV();P.pitch=cl(P.pitch-(e.clientY-lk.y)*sensV(),-1.45,1.45);lk.x=e.clientX;lk.y=e.clientY}});
-const lu=e=>{if(lk&&e.pointerId==lk.id)lk=null;if(e.pointerType=='mouse')fireHeld=0};L.addEventListener('pointerup',lu);L.addEventListener('pointercancel',lu);
+L.addEventListener('pointerdown',e=>{if(paused||shopOpen||state=='menu')return;if(e.pointerType=='mouse'){if(!document.pointerLockElement){L.requestPointerLock&&L.requestPointerLock();return}if(e.button==2){scoped=!scoped;return}fireHeld=1;fireEdge=1}else if(e.clientX<innerWidth*.45){if(jid==null){jid=e.pointerId;J.style.left=(e.clientX-66)+'px';J.style.top=(e.clientY-66)+'px';J.style.bottom='auto';L.setPointerCapture(e.pointerId);jm(e)}}else if(!lk){lk={id:e.pointerId,x:e.clientX,y:e.clientY};L.setPointerCapture(e.pointerId)}});
+L.addEventListener('pointermove',e=>{if(e.pointerId==jid)jm(e);if(lk&&e.pointerId==lk.id){P.yaw-=(e.clientX-lk.x)*sensV();P.pitch=cl(P.pitch-(e.clientY-lk.y)*sensV(),-1.45,1.45);lk.x=e.clientX;lk.y=e.clientY}});
+const lu=e=>{if(e.pointerId==jid){jid=null;joy.x=joy.y=0;kn.style.transform='';J.style.left=J.style.top=J.style.bottom=''}if(lk&&e.pointerId==lk.id)lk=null;if(e.pointerType=='mouse')fireHeld=0};L.addEventListener('pointerup',lu);L.addEventListener('pointercancel',lu);
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement&&!paused&&!shopOpen){P.yaw-=e.movementX*.0022;P.pitch=cl(P.pitch-e.movementY*.0022,-1.45,1.45)}});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('wheel',e=>{if(state!='menu')setSlot((cs+(e.deltaY>0?1:2))%3)});
