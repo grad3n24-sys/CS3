@@ -71,5 +71,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:'Exo 
 #sens{touch-action:pan-x}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(transparent 55%,rgba(0,0,0,.4))}
 body.lobby .b,body.lobby .h,body.lobby #wb{display:none!important}
-
-
+.ov#qs{background:rgba(5,9,18,.75);align-items:center;justify-content:center}
+#qp{width:min(440px,92vw);max-height:88vh;overflow-y:auto;touch-action:pan-y;background:var(--pn);border:1px solid var(--gd);border-radius:16px;padding:14px}
+#qp,#qp *{touch-action:pan-y}
+#qp header{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:19px}
+#qx{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:var(--bt);color:var(--tx);font-size:16px}
+.q{margin-top:9px;padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(255,255,255,.03);font-size:14px}
+.q div:first-child{display:flex;justify-content:space-between}.q em{font-style:normal;color:var(--gn);font-weight:700}
+.qb{height:6px;border-radius:4px;background:#2a3350;margin:7px 0}.qb i{display:block;height:100%;border-radius:4px;background:var(--gd)}
+.q button{width:100%;padding:9px;border:0;border-radius:9px;background:var(--gd);color:#17130a;font:800 14px 'Exo 2',system-ui}
+#medb{left:calc(24px + env(safe-area-inset-left));bottom:calc(206px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;font-size:22px}
