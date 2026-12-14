@@ -2,12 +2,12 @@
 const stc={},mc={};
 function skinMat(i){return stc[i]||(stc[i]=new T.MeshStandardMaterial({map:tex(128,64,(g,w,h)=>{const q=g.createLinearGradient(0,0,w,h);q.addColorStop(0,SK[i][1]);q.addColorStop(1,SK[i][2]);g.fillStyle=q;g.fillRect(0,0,w,h);for(let k=0;k<26;k++){g.fillStyle='rgba(255,255,255,.09)';g.fillRect(R()*w,0,2+R()*5,h)}}),metalness:.5,roughness:.35}))}
 const sm=(c,m,r)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
-function build(id,sk){const key=id+sk;if(mc[key])return mc[key];const w=W[id],g=new T.Group(),ms=[sm(0x20242e,.8,.35),skinMat(sk),sm(new T.Color(SK[sk][2]),.5,.4),sm(0x7a4a24,.1,.7),sm(0xd5dce8,.95,.16)];
+function build(id,sk){const key=id+sk;if(mc[key])return mc[key];const w=W[id],g=new T.Group(),ms=[sm(0x20242e,.8,.35),skinMat(sk),sm(new T.Color(SK[sk][2]),.5,.4),sm(0x7a4a24,.1,.7),sm(0xd5dce8,.95,.16),sm(0xd8262c,.2,.5)];
  w.parts.forEach(p=>{const[t,a,b,c,x,y,z,m,r]=p;const q=new T.Mesh(t=='b'?new T.BoxGeometry(a,b,c):t=='c'?new T.CylinderGeometry(a,a,b,12):new T.TorusGeometry(a,b,6,18,c),ms[m]);if(t=='c')q.rotation.x=Math.PI/2;else if(r)q.rotation.set(r[0],r[1],r[2]);q.position.set(x,y,z);g.add(q)});
  if(!w.k){const mz=new T.Box3().setFromObject(g).min.z,f=new T.Mesh(new T.PlaneGeometry(.22,.22),new T.MeshBasicMaterial({color:0xffd070,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false,side:2}));f.position.set(0,.03,mz-.05);f.visible=false;g.add(f);g.userData.f=f}
  return mc[key]=g}
 /* ---------- состояние ---------- */
-const P={x:0,y:0,z:27,vy:0,yaw:0,pitch:0,hp:100,ar:100,money:4500,crouch:0,gnd:1,alive:1,speed:0};
+const P={x:0,y:0,z:27,vy:0,yaw:0,pitch:0,hp:100,ar:100,money:4500,med:1,heal:0,crouch:0,gnd:1,alive:1,speed:0};
 const inv={slots:['ak47','deagle','karambit'],own:{ak47:1,glock:1,deagle:1,karambit:1,bayonet:1,butterfly:1},skin:{}},ammo={};
 let state='menu',paused=0,shopOpen=0,round=1,ctS=0,ttS=0,time=120,bots=[],fx=[],cs=0,cd=0,reloadT=0,scoped=0,punch=0,fireHeld=0,fireEdge=0,jumpReq=0,crT=0,atk=0,clock=0,hmT=0,flT=0,dmT=0,bobT=0,AC,sel='ak47';
 const K={w:0,a:0,s:0,d:0},joy={x:0,y:0},cur=()=>inv.slots[cs];
@@ -17,6 +17,7 @@ function snd(v,f,d){if(!AC||v<.03)return;const n=AC.sampleRate*d|0,b=AC.createBu
 /* ---------- вьюмодель ---------- */
 const VM=new T.Group();cam.add(VM);const fll=new T.PointLight(0xffb040,0,5);cam.add(fll);fll.position.set(.2,-.1,-1);
 const vm={name:'',t:9,dur:1,kick:0,m:null};
+const tr_=new T.Mesh(new T.PlaneGeometry(.8,.09),new T.MeshBasicMaterial({color:0xbfe6ff,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:2}));cam.add(tr_);tr_.position.set(0,-.08,-.55);
 function play(n,d){vm.name=n;vm.t=0;vm.dur=d}
 function showModel(id){while(VM.children.length)VM.remove(VM.children[0]);vm.m=build(id,inv.skin[id]||0);VM.add(vm.m)}
 function setSlot(i,f){if(i==cs&&!f)return;cs=i;reloadT=0;scoped=0;showModel(cur());const kk=W[cur()].k;play(kk?'ins':'draw',kk?1.6:.45)}
@@ -37,6 +38,7 @@ function vmUpdate(dt){const w=W[shopOpen?sel:cur()];if(shopOpen&&vm.id!=sel){sho
  const b=base(w);let sc_=b[6];
  if(shopOpen){const q=w.k?2:1;VM.position.set(.62+px*q,-.02+py*q,-.8+pz*q);VM.rotation.set(.15+rx,clock*.7+ry,rz);VM.scale.setScalar(w.k?2.6:w.s?1.9:1.15)}
  else{VM.position.set(b[0]+px,b[1]+py,b[2]+pz);VM.rotation.set(b[3]+rx,b[4]+ry,b[5]+rz);VM.scale.setScalar(sc_)}
+ const sw_=n=='s1'||n=='s2';tr_.material.opacity=sw_&&!shopOpen?Math.sin(u*Math.PI)*.6:0;if(sw_){tr_.position.x=n=='s1'?.35-.7*u:-.35+.7*u;tr_.rotation.z=n=='s1'?-.35:.35}
  if(vm.m&&vm.m.userData.f){vm.m.userData.f.visible=flT>0;vm.m.userData.f.rotation.z=R()*TAU}
  fll.intensity=flT>0?2.5:0;flT-=dt;
  VM.visible=state!='menu'||shopOpen?!(scoped&&W[cur()].z>1.5&&!shopOpen):0}
@@ -46,4 +48,3 @@ function tracer(a,b,c=0xffe08a){const l=a.distanceTo(b),q=new T.Mesh(new T.BoxGe
 function spark(p,c){const q=new T.Mesh(new T.SphereGeometry(.07,6,6),new T.MeshBasicMaterial({color:c,transparent:true}));q.position.copy(p);sc.add(q);fx.push({o:q,t:.15,l:.15})}
 function feed(t){const d=document.createElement('div');d.textContent=t;$('feed').appendChild(d);setTimeout(()=>d.remove(),4000)}
 let banT;function banner(a,b){$('bt1').textContent=a;$('bt2').textContent=b||'';$('ban').style.opacity=1;clearTimeout(banT);banT=setTimeout(()=>$('ban').style.opacity=0,2600)}
-
