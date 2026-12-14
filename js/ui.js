@@ -59,6 +59,8 @@ let last=performance.now();
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
  if(state=='menu'){cam.position.set(Math.cos(clock*.12)*24,10,Math.sin(clock*.12)*24);cam.lookAt(0,1.5,0)}
  else if(!paused&&!shopOpen)sim(dt);
+ document.body.classList.toggle('lobby',state=='menu');
  vmUpdate(dt);hud();rd.render(sc,cam)}
 requestAnimationFrame(loop);
+
 
