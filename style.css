@@ -70,4 +70,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:'Exo 
 .mp button.on{background:var(--gd);color:#17130a}
 #sens{touch-action:pan-x}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(transparent 55%,rgba(0,0,0,.4))}
+body.lobby .b,body.lobby .h,body.lobby #wb{display:none!important}
+
 
