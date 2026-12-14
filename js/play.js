@@ -22,4 +22,38 @@ function botAI(b,dt){
   b.stuck=(Math.abs(b.x-px)+Math.abs(b.z-pz))<.2*dt?b.stuck+dt:0}
  b.g.position.set(b.x,b.y,b.z);b.g.rotation.y=b.yaw;const sw=Math.sin(clock*9+b.ph)*.6*mvd,u=b.g.userData;u.lL.rotation.x=sw;u.lR.rotation.x=-sw;u.aL.rotation.x=-sw*.5}
 /* ---------- игрок ---------- */
-function hurt(d){if(!P.alive||state!='play')return;const ab=Math.min(P.ar,d*.5);P.ar-=ab;P.hp-=d-ab*.
+function hurt(d){if(!P.alive||state!='play')return;const ab=Math.min(P.ar,d*.5);P.ar-=ab;P.hp-=d-ab*.5;dmT=1;if(P.hp<=0){P.hp=0;P.alive=0;endRound(0,'Вы погибли')}}
+function melee(){if(cd>0)return;const n=atk++%3,names=['s1','s2','st'],dur=n==2?.6:.5;play(names[n],dur);cd=dur+.1;snd(.2,2500,.08);
+ setTimeout(()=>{if(state=='menu')return;cam.getWorldDirection(v1);const r=cast(cam.position,v1,2.7,bots);if(r.bot)dmg(r.bot,n==2?70:42,0,W[cur()])},dur*400)}
+function dmg(b,d,head,w){if(b.dead)return;b.hp-=d;hmT=1;snd(.2,3000,.05);if(b.hp<=0){b.dead=1;P.money+=300+(head?150:0);feed(`Вы [${w.n}${head?' HS':''}] Бот_${b.name}`);if(state=='play'&&bots.every(x=>x.dead))endRound(1,'Все противники уничтожены!')}}
+function fire(){const w=W[cur()],a=ammo[w.id];if(cd>0||reloadT>0||(vm.name=='draw'&&vm.t<vm.dur*.6))return;if(w.k){melee();return}
+ if(!a.m){reload();return}a.m--;cd=1/w.r;
+ const zs=scoped&&w.z>1.5,sp=w.sp*(1+P.speed*P.gnd*1.5+(P.gnd?0:3))*(zs?.04:1)*(P.crouch>.5?.7:1);
+ for(let i=0;i<(w.pel||1);i++){cam.getWorldDirection(v1);const d=v1.clone();d.x+=(R()-.5)*2*sp;d.y+=(R()-.5)*2*sp;d.z+=(R()-.5)*2*sp;d.normalize();
+  const r=cast(cam.position,d,120,bots),end=cam.position.clone().addScaledVector(d,r.t);
+  if(vm.m&&vm.m.userData.f)vm.m.userData.f.getWorldPosition(v2);else v2.copy(cam.position);
+  if(zs)v2.copy(cam.position).addScaledVector(d,.5);
+  tracer(v2.clone(),end);spark(end,r.bot?0xff3b3b:0xe8d9b0);if(r.bot)dmg(r.bot,w.d*(r.head?(w.id=='deagle'?3.5:4):1),r.head,w)}
+ vm.kick=1;flT=.05;punch+=w.rc*(zs?.4:1);P.yaw+=(R()-.5)*w.rc*.5;snd(1,w.id=='awp'?450:w.s?1500:1100,w.id=='awp'?.35:.13);
+ if(w.id=='awp'||w.id=='nova')setTimeout(()=>play('bolt',.5),150);
+ bots.forEach(b=>{if(!b.dead&&Math.hypot(b.x-P.x,b.z-P.z)<28&&R()<.6)b.wp=[P.x+(R()-.5)*8,P.z+(R()-.5)*8]});
+ if(!a.m&&a.r)setTimeout(reload,250)}
+function reload(){const w=W[cur()],a=ammo[w.id];if(w.k||reloadT>0||a.m>=w.m||!a.r)return;reloadT=w.rl;scoped=0;play('reload',w.rl);snd(.3,3000,.05)}
+function pl(dt){
+ let ix=K.d-K.a+joy.x,iz=K.s-K.w+joy.y;const l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l}
+ const w=W[cur()],sp=5*(1-.45*P.crouch)*(w.k?1.12:1)*(scoped?.6:1),c=Math.cos(P.yaw),s=Math.sin(P.yaw),vx=(ix*c+iz*s)*sp,vz=(-ix*s+iz*c)*sp;
+ P.speed=Math.hypot(vx,vz)/5;mv(P,vx*dt,vz*dt,.32);
+ if(jumpReq&&P.gnd){P.vy=7.6;P.gnd=0}jumpReq=0;
+ P.vy-=22*dt;P.y+=P.vy*dt;const g=gnd(P.x,P.z,P.y);if(P.y<=g&&P.vy<=0){P.y=g;P.vy=0;P.gnd=1}else if(P.y>g+.02)P.gnd=0;
+ P.crouch+=(crT-P.crouch)*Math.min(1,dt*10);punch*=Math.exp(-8*dt);
+ const zf=scoped?(w.z>1.5?w.z:1.4):1;cam.fov+=(75/zf-cam.fov)*Math.min(1,dt*14);cam.updateProjectionMatrix();
+ cam.position.set(P.x,P.y+1.65-.5*P.crouch,P.z);cam.rotation.set(P.pitch+punch,P.yaw,0);
+ cd-=dt;if(reloadT>0){reloadT-=dt;if(reloadT<=0){const a=ammo[w.id],n=Math.min(w.m-a.m,a.r);a.m+=n;a.r-=n}}
+ if(P.alive&&(fireHeld&&(w.au||w.k)||fireEdge))fire();fireEdge=0}
+/* ---------- раунды ---------- */
+function startRound(){bots.forEach(b=>sc.remove(b.g));bots=[];const n=Math.min(9,4+round),nm=NAMES.slice().sort(()=>R()-.5);for(let i=0;i<n;i++)spawnBot(i,nm[i]);
+ let x=0,z=27,k=0;while(!free(x,z)&&k++<40){x=(R()-.5)*8;z=24+R()*4}Object.assign(P,{x,z,y:0,vy:0,hp:100,ar:100,alive:1,yaw:0,pitch:0});refill();time=120;state='play';crT=0;setSlot(cs,1);banner('РАУНД '+round,'Уничтожьте всех противников')}
+function endRound(win,msg){if(state!='play')return;state='between';if(win){ctS++;P.money+=2400}else{ttS++;P.money+=1400}banner(win?'РАУНД ВЫИГРАН':'РАУНД ПРОИГРАН',(msg||'Время вышло')+' · +$'+(win?2400:1400));setTimeout(()=>{if(state=='between'){round++;startRound()}},3300)}
+function sim(dt){if(state=='play'){time-=dt;if(time<=0)endRound(0,'Время вышло')}if(state!='menu'){if(P.alive)pl(dt);else{punch*=.9;cam.rotation.set(P.pitch,P.yaw,Math.min(.9,cam.rotation.z+dt));cam.position.y=Math.max(.4,cam.position.y-dt*2)}bots.forEach(b=>botAI(b,dt))}
+ fx=fx.filter(f=>{f.t-=dt;f.o.material.opacity=Math.max(0,f.t/f.l);if(f.t<=0){sc.remove(f.o);return 0}return 1})}
+
