@@ -20,21 +20,22 @@ window.addEventListener('error',function(e){var d=document.getElementById('err')
 <div id="ban" class="h"><b id="bt1"></b><span id="bt2"></span></div>
 <button class="b" id="insp">👁</button><button class="b" id="shopb">🛒</button><button class="b" id="pausb">❚❚</button>
 <div class="b" id="joy"><div id="knob"></div></div>
-<div class="h" id="st"><i id="hp" style="color:var(--gn)"></i><i id="ar" style="color:var(--cy)"></i><i id="mn" style="color:var(--gn)"></i></div>
+<div class="h" id="st"><i id="hp" style="color:var(--gn)"></i><i id="ar" style="color:var(--cy)"></i><i id="mn" style="color:var(--gn)"></i><i id="md" style="color:var(--rd)"></i></div>
 <div id="wb"><button data-s="0"></button><button data-s="1"></button><button data-s="2"></button><button id="am" style="pointer-events:none"></button></div>
 <button class="b" id="crb">↓</button><button class="b" id="jmp">↑</button><button class="b" id="rel">⟳</button>
-<button class="b" id="sco">◎</button><button class="b" id="fire">✛</button>
+<button class="b" id="medb">🩹</button><button class="b" id="sco">◎</button><button class="b" id="fire">✛</button>
 
 <div class="ov on" id="menu"><div>
 <h1>DUST<br>STRIKE 3D</h1><p>Тактический 3D шутер. Раунды против ботов, оружие, скины и ножи с анимацией.</p>
 <div class="mp" id="mp"><button data-m="0" class="on">ПУСТЫНЯ</button><button data-m="1">СКЛАД</button><button data-m="2">АРКТИКА</button></div>
-<button class="btn g" id="play">В БОЙ</button><button class="btn" id="arsm">АРСЕНАЛ И СКИНЫ</button>
+<button class="btn g" id="play">В БОЙ</button><button class="btn" id="arsm">АРСЕНАЛ И СКИНЫ</button><button class="btn" id="qbtn">КВЕСТЫ</button>
 <p style="font-size:12px;margin-top:10px">Телефон: джойстик слева, камера свайпом справа.<br>ПК: WASD, мышь, 1-3 оружие, R, F осмотр, B магазин.</p></div></div>
 <div class="ov" id="pz"><div><h2>ПАУЗА</h2><small id="ps"></small>
 <label style="display:block;margin:6px 0 12px;font-size:13px;color:#aab4cc">Чувствительность камеры<input id="sens" type="range" min="1" max="10" value="5" style="width:100%"></label>
 <button class="btn g" id="pc">ПРОДОЛЖИТЬ</button><button class="btn" id="pa">АРСЕНАЛ И СКИНЫ</button><button class="btn" id="pr">ЗАНОВО</button><button class="btn r" id="pm">В МЕНЮ</button></div></div>
 <div class="ov" id="shop"><div id="sp"><header><span>Арсенал</span><span id="sm"></span><button id="sx">✕</button></header>
 <div id="sl"></div><div id="sk"></div><div id="sn"></div><button id="sb"></button></div></div>
+<div class="ov" id="qs"><div id="qp"><header><span>Квесты</span><button id="qx">✕</button></header><div id="ql"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/data.js"></script>
 <script src="js/world.js"></script>
@@ -43,5 +44,3 @@ window.addEventListener('error',function(e){var d=document.getElementById('err')
 <script src="js/ui.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body></html>
-
-
