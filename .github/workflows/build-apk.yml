@@ -52,9 +52,10 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Горизонтальный и полный экран
+      - name: Всегда горизонтально и на весь экран
         run: |
-          sed -i 's/<activity /<activity android:screenOrientation="sensorLandscape" /' android/app/src/main/AndroidManifest.xml
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+          grep -n "screenOrientation" android/app/src/main/AndroidManifest.xml
           sed -i 's#<item name="windowNoTitle">true</item>#<item name="windowNoTitle">true</item><item name="android:windowFullscreen">true</item>#' android/app/src/main/res/values/styles.xml
 
       - name: Иконка приложения
@@ -68,11 +69,16 @@ jobs:
             cp android/app/src/main/res/mipmap-$n/ic_launcher.png android/app/src/main/res/mipmap-$n/ic_launcher_round.png
           done
 
-      - name: Собрать APK
+      - name: Собрать APK (с повтором при сбое сети)
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          for i in 1 2 3 4; do
+            ./gradlew assembleDebug --no-daemon && break
+            echo "Попытка $i не удалась, жду 45 секунд"
+            sleep 45
+          done
+          test -f app/build/outputs/apk/debug/app-debug.apk
 
       - name: Сохранить APK
         uses: actions/upload-artifact@v4
