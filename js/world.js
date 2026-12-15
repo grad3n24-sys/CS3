@@ -9,6 +9,8 @@ sc.fog=new T.Fog(0xe6dcc2,40,110);
 const hemi=new T.HemisphereLight(0xdbeaff,0xb58b55,.5);sc.add(hemi);
 const sun=new T.DirectionalLight(0xfff0d2,1.2);sun.position.set(26,42,16);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-38,right:38,top:38,bottom:-38,far:110});sun.shadow.bias=-.0005;sc.add(sun);
 const flr=new T.Mesh(new T.PlaneGeometry(70,70),new T.MeshStandardMaterial());flr.rotation.x=-Math.PI/2;flr.receiveShadow=true;sc.add(flr);
+const dust=new T.Points((()=>{const g=new T.BufferGeometry(),a=[];for(let i=0;i<220;i++)a.push((R()-.5)*60,R()*8,(R()-.5)*60);g.setAttribute('position',new T.Float32BufferAttribute(a,3));return g})(),new T.PointsMaterial({color:0xfff2d0,size:.06,transparent:true,opacity:.55,depthWrite:false}));sc.add(dust);
+const glow=new T.Sprite(new T.SpriteMaterial({map:tex(128,128,(g,w,h)=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,240,200,1)');q.addColorStop(.25,'rgba(255,220,150,.5)');q.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=q;g.fillRect(0,0,w,h)}),blending:T.AdditiveBlending,depthWrite:false,fog:false,transparent:true}));glow.position.set(60,97,37);glow.scale.set(46,46,1);sc.add(glow);
 /* ---------- три карты ---------- */
 const MAPS=[
 {sky:['#4a95e0','#a9d4f5','#f2e4c4'],fog:0xe6dcc2,fl:'#d8b87c',wl:'#c99d68',cr:'#8a5b2c',pc:'#3cc3e0',sun:0xfff0d2,si:1.2,hc:[0xdbeaff,0xb58b55],seed:7,C:22,
@@ -57,4 +59,3 @@ function cast(o,d,max,bl){let best=max,hb=null,hd=0;for(const b of col){const t=
  return{t:best,bot:hb,head:hd}}
 
 buildMap(0);
-
