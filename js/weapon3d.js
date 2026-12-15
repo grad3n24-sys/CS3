@@ -13,14 +13,19 @@ function paint(g,w,h,i){const c1=SK[i][1],c2=SK[i][2],rr=(a,b)=>a+R()*(b-a);
  else if(i==7){g.fillStyle='#111317';g.fillRect(0,0,w,h);g.fillStyle='#e4202e';g.fillRect(0,h*.2,w,h*.12);g.fillRect(0,h*.62,w,h*.18);g.fillStyle='#fff';g.fillRect(0,h*.36,w,3);g.fillRect(0,h*.84,w,2);g.fillStyle='#e4202e';for(let k=0;k<12;k++)g.fillRect(rr(0,w),h*.4,rr(8,30),h*.2)}
  else{gr([c1,c2]);for(let k=0;k<40;k++){g.fillStyle='rgba(255,255,255,.1)';g.fillRect(R()*w,0,2,h)}}
  nz(g,w,h,700,.06)}
-function skinMat(i){return stc[i]||(stc[i]=new T.MeshPhysicalMaterial({map:tex(512,256,(g,w,h)=>paint(g,w,h,i)),bumpMap:scr,bumpScale:.4,metalness:.5,roughness:.35,clearcoat:1,clearcoatRoughness:.12}))}
+function skinTex(g,w,h,i){g.scale(2,2);paint(g,w/2,h/2,i);g.setTransform(1,0,0,1,0,0);
+ for(let k=0;k<320;k++){g.strokeStyle=`rgba(255,255,255,${.04+R()*.1})`;g.lineWidth=1;g.beginPath();const x=R()*w,y=R()*h;g.moveTo(x,y);g.lineTo(x+R()*90-20,y+R()*6-3);g.stroke()}
+ for(let k=0;k<160;k++){g.strokeStyle=`rgba(0,0,0,${.05+R()*.1})`;g.lineWidth=1;g.beginPath();const x=R()*w,y=R()*h;g.moveTo(x,y);g.lineTo(x+R()*60-10,y+R()*4-2);g.stroke()}
+ let e=g.createLinearGradient(0,0,0,h);e.addColorStop(0,'rgba(0,0,0,.3)');e.addColorStop(.1,'rgba(0,0,0,0)');e.addColorStop(.9,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(0,0,0,.3)');g.fillStyle=e;g.fillRect(0,0,w,h);
+ e=g.createLinearGradient(0,0,w,h);e.addColorStop(.38,'rgba(255,255,255,0)');e.addColorStop(.5,'rgba(255,255,255,.14)');e.addColorStop(.62,'rgba(255,255,255,0)');g.fillStyle=e;g.fillRect(0,0,w,h)}
+function skinMat(i){return stc[i]||(stc[i]=new T.MeshPhysicalMaterial({map:tex(1024,512,(g,w,h)=>skinTex(g,w,h,i)),bumpMap:scr,bumpScale:.5,metalness:.6,roughness:.28,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.4}))}
 const EDGE=sm(0xf6f9ff,1,.06),SPINE=sm(0x7d8693,.9,.3),DK=sm(0x15171d,.8,.4);
 function uvs(g,w,h,d,t){if(!t)return g;const u=g.attributes.uv,s=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let i=0;i<4;i++){const k=f*4+i;u.setXY(k,u.getX(k)*s[f][0]/t,u.getY(k)*s[f][1]/t)}return g}
 function detail(g,w){if(w.med)return;const add=(geo,m,x,y,z,r)=>{const q=new T.Mesh(geo,m);q.position.set(x,y,z);if(r)q.rotation.set(r[0],r[1],r[2]);g.add(q)},B=(a,b,c)=>new T.BoxGeometry(a,b,c);
  if(w.k){w.parts.forEach(p=>{const[t,a,b,c,x,y,z,m,r]=p;if(t!='b')return;
   if(m==4&&c>=.05){add(B(a+.001,b*.16,c*.98),EDGE,x,y-b*.42,z,r);add(B(a+.004,b*.12,c),SPINE,x,y+b*.44,z,r)}
   if(m==1&&Math.max(b,c)>=.09){const al=c>=b;for(let k=1;k<5;k++){const f=k/5-.5;add(B(a+.003,al?b+.003:.006,al?.006:c+.003),DK,x,al?y:y+f*b,al?z+f*c:z)}}});return}
- const bb=new T.Box3().setFromObject(g),z0=g.userData.mz,L=bb.max.z-z0;
+ if(w.nd)return;const bb=new T.Box3().setFromObject(g),z0=g.userData.mz,L=bb.max.z-z0;
  if(w.s!=1)for(let z=z0+L*.35;z<bb.max.z-L*.3;z+=.04)add(B(.034,.008,.014),DK,0,.054,z);
  add(B(.006,.03,.008),DK,0,-.05,-.03);add(B(.006,.008,.07),DK,0,-.063,0);add(B(.005,.025,.008),DK,0,-.04,0);add(B(.004,.028,.07),DK,.034,.012,-.02);
  add(new T.CylinderGeometry(.022,.022,.05,12),DK,0,.03,z0+.03,[1.5708,0,0]);add(B(.012,.025,.012),DK,0,.07,z0+.1);add(B(.03,.02,.014),DK,0,.065,bb.max.z-L*.35);
@@ -30,8 +35,9 @@ function detail(g,w){if(w.med)return;const add=(geo,m,x,y,z,r)=>{const q=new T.M
 function hands(g,w){if(w.med)return;const gl=sm(0x23262e,.1,.8),sl=sm(0x4b5a3a,0,.9),mk=(a,b,c,x,y,z,m,r)=>{const q=new T.Mesh(new T.BoxGeometry(a,b,c),m);q.position.set(x,y,z);if(r)q.rotation.set(r[0],r[1],r[2]);g.add(q)};
  if(w.k){mk(.05,.06,.07,0,-.02,.04,gl);mk(.06,.06,.4,0,-.1,.3,sl,[.35,0,0])}
  else if(w.s==1){mk(.05,.06,.08,0,-.09,.05,gl);mk(.06,.07,.4,0,-.15,.28,sl,[.3,0,0]);mk(.05,.05,.07,-.03,-.06,0,gl)}
- else{mk(.05,.06,.08,0,-.1,.1,gl);mk(.06,.07,.45,0,-.17,.4,sl,[.3,0,0]);mk(.06,.05,.1,0,-.06,-.37,gl);mk(.06,.06,.5,-.08,-.14,-.1,sl,[.15,-.3,0])}}
-function build(id,sk){const key=id+sk;if(mc[key])return mc[key];const w=W[id],g=new T.Group(),ms=[sm(0x20242e,.8,.35),skinMat(sk),sm(new T.Color(SK[sk][2]),.5,.4),sm(0x7a4a24,.1,.7),sm(0xd5dce8,.95,.16),sm(0xd8262c,.2,.5)];
+ else{const hz=w.hz||[.1,-.37];mk(.05,.06,.08,0,-.1,hz[0],gl);mk(.06,.07,.45,0,-.17,hz[0]+.3,sl,[.3,0,0]);mk(.06,.05,.1,0,-.06,hz[1],gl);mk(.06,.06,.5,-.08,-.14,hz[1]+.27,sl,[.15,-.3,0])}}
+function build(id,sk){const key=id+sk;if(mc[key])return mc[key];const w=W[id],g=new T.Group(),ms=[sm(0x20242e,.8,.35),skinMat(sk),sm(new T.Color(SK[sk][2]),.5,.4),sm(0xb8661c,.05,.55),sm(0xd5dce8,.95,.16),sm(0xd8262c,.2,.5),new T.MeshStandardMaterial({color:0x44aaff,emissive:0x1a66cc,roughness:.1,metalness:.3})];
+ if(!sk&&w.dc){ms[1]=sm(w.dc[0],.5,.45);ms[2]=sm(w.dc[1],.6,.35)}
  w.parts.forEach(p=>{const[t,a,b,c,x,y,z,m,r]=p;const q=new T.Mesh(t=='b'?uvs(new T.BoxGeometry(a,b,c),a,b,c,m==1?(w.k?.1:.28):0):t=='c'?new T.CylinderGeometry(a,a,b,12):new T.TorusGeometry(a,b,6,18,c),ms[m]);if(t=='c')q.rotation.x=Math.PI/2;else if(r)q.rotation.set(r[0],r[1],r[2]);q.position.set(x,y,z);g.add(q)});
  if(!w.k){const mz=new T.Box3().setFromObject(g).min.z,f=new T.Mesh(new T.PlaneGeometry(.22,.22),new T.MeshBasicMaterial({color:0xffd070,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false,side:2}));f.position.set(0,.03,mz-.05);f.visible=false;g.add(f);g.userData.f=f;g.userData.mz=mz}
  detail(g,w);hands(g,w);
