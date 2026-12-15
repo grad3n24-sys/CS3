@@ -6,6 +6,7 @@ function botModel(i){const g=new T.Group(),m=c=>new T.MeshStandardMaterial({colo
  const top=[0x7a3b1d,0x58602f,0x6d2a2a][i%3],lL=pv(-.13,.8),lR=pv(.13,.8),aL=pv(-.34,1.4),aR=pv(.34,1.4);
  add(lL,.2,.8,.22,0,-.4,0,0x2b2b33);add(lR,.2,.8,.22,0,-.4,0,0x2b2b33);add(g,.55,.7,.3,0,1.15,0,top);add(g,.28,.28,.28,0,1.66,0,0xd9a77a);add(g,.32,.14,.32,0,1.8,0,0x2b2118);
  add(aL,.14,.6,.16,0,-.28,0,top);add(aR,.14,.6,.16,0,-.28,-.1,top);add(aR,.07,.1,.5,0,-.52,-.3,0x1a1a1a);
+ add(g,.5,.42,.34,0,1.28,0,0x1d2026);add(g,.3,.1,.06,0,1.68,-.15,0x0e1a24);add(g,.36,.4,.16,0,1.2,.2,0x2a2f22);add(lL,.22,.14,.26,0,-.76,-.02,0x15171d);add(lR,.22,.14,.26,0,-.76,-.02,0x15171d);
  g.userData={lL,lR,aL};return g}
 function spawnBot(i,nm){let x,z,k=0;do{x=(R()-.5)*54;z=-28+R()*18}while(!free(x,z)&&k++<60);const g=botModel(i);sc.add(g);bots.push({x,y:0,z,yaw:0,hp:100+Math.min(150,(round-1)*15),dead:0,g,name:nm,cd:1,react:.6,ph:R()*6,wp:null,stuck:0,dtm:0,role:i%3,mh:100+Math.min(150,(round-1)*15),dir:R()<.5?1:-1,sT:R(),stop:0,ls:null,lt:0,seen:0})}
 function shootAt(b,dist,k=1){const L=Math.min(round-1,12),hp=cl(.62+L*.03-dist*.014,.08,.55+L*.03)*(P.crouch>.5?.85:1)*k,h=R()<hp;v1.set(b.x,1.4,b.z);v2.set(P.x+(h?0:(R()-.5)*2),P.y+1.2,P.z+(h?0:(R()-.5)*2));tracer(v1,v2,0xff9a6a);snd(1-dist/45,900,.1);if(h)hurt(8+R()*9+L*.8)}
@@ -70,6 +71,6 @@ function pl(dt){
 /* ---------- раунды ---------- */
 function startRound(){bots.forEach(b=>sc.remove(b.g));bots=[];const n=Math.min(9,4+round),nm=NAMES.slice().sort(()=>R()-.5);for(let i=0;i<n;i++)spawnBot(i,nm[i]);
  let x=0,z=27,k=0;while(!free(x,z)&&k++<40){x=(R()-.5)*8;z=24+R()*4}Object.assign(P,{x,z,y:0,vy:0,hp:100,ar:100,heal:0,alive:1,yaw:0,pitch:0});refill();spawnMeds();time=120;qmax('lvl',round);state='play';crT=0;setSlot(cs,1);banner('УРОВЕНЬ '+round,'Враги: здоровье '+(100+Math.min(150,(round-1)*15))+', стреляют точнее и быстрее')}
-function endRound(win,msg){if(state!='play')return;state='between';if(win){ctS++;P.money+=2400;qadd("wins",1)}else{ttS++;P.money+=1400}banner(win?'РАУНД ВЫИГРАН':'РАУНД ПРОИГРАН',(msg||'Время вышло')+' · +$'+(win?2400:1400));setTimeout(()=>{if(state=='between'){round++;startRound()}},3300)}
+function endRound(win,msg){if(state!='play')return;state='between';if(win){ctS++;P.money+=2400;qadd("wins",1)}else{ttS++;P.money+=1400}banner(win?'УРОВЕНЬ ПРОЙДЕН':'УРОВЕНЬ ПОВТОРИТСЯ',(msg||'Время вышло')+' · +$'+(win?2400:1400)+(win?'':' · уровень '+round+' заново'));setTimeout(()=>{if(state=='between'){if(win)round++;startRound()}},3300)}
 function sim(dt){if(state=='play'){time-=dt;if(time<=0)endRound(0,'Время вышло')}if(state!='menu'){if(P.alive)pl(dt);else{punch*=.9;cam.rotation.set(P.pitch,P.yaw,Math.min(.9,cam.rotation.z+dt));cam.position.y=Math.max(.4,cam.position.y-dt*2)}bots.forEach(b=>botAI(b,dt));meds=meds.filter(m=>{m.rotation.y+=dt*2;m.position.y=.6+Math.sin(clock*3)*.08;if(P.alive&&Math.hypot(m.position.x-P.x,m.position.z-P.z)<1.3){sc.remove(m);P.med++;feed('Подобрана аптечка');snd(.3,2000,.08);return 0}return 1})}
  fx=fx.filter(f=>{f.t-=dt;f.o.material.opacity=Math.max(0,f.t/f.l);if(f.t<=0){sc.remove(f.o);return 0}return 1})}
