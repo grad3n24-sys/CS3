@@ -81,3 +81,4 @@ body.lobby .b,body.lobby .h,body.lobby #wb{display:none!important}
 .qb{height:6px;border-radius:4px;background:#2a3350;margin:7px 0}.qb i{display:block;height:100%;border-radius:4px;background:var(--gd)}
 .q button{width:100%;padding:9px;border:0;border-radius:9px;background:var(--gd);color:#17130a;font:800 14px 'Exo 2',system-ui}
 #medb{left:calc(24px + env(safe-area-inset-left));bottom:calc(206px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;font-size:22px}
+#c{filter:contrast(1.06) saturate(1.1)}
