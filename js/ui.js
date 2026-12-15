@@ -24,7 +24,7 @@ $('sx').onclick=closeShop;
 $('shopb').onclick=()=>{if(state!='menu'){paused=1;openShop()}};
 $('arsm').onclick=()=>{$('menu').classList.remove('on');openShop()};
 /* ---------- меню/пауза ---------- */
-function start(){if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}$('menu').classList.remove('on');round=1;ctS=ttS=0;P.money=Math.max(P.money,4500+bonus);P.med=Math.max(P.med,1);paused=0;startRound();try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}}
+function start(){if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}$('menu').classList.remove('on');round=1;ctS=ttS=0;P.money=Math.max(P.money,4500+bonus);P.med=Math.max(P.med,1);paused=0;startRound();try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
 $('play').onclick=start;
 $('pausb').onclick=()=>{if(state=='menu')return;paused=1;$('ps').textContent=`Убийств: ${bots.filter(b=>b.dead).length} · Раунд ${round}`;$('pz').classList.add('on');document.exitPointerLock&&document.exitPointerLock()};
 $('pc').onclick=()=>{paused=0;$('pz').classList.remove('on')};
@@ -72,6 +72,7 @@ let last=performance.now();
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;dust.rotation.y+=dt*.02;dust.position.y=Math.sin(clock*.3)*.4;
  if(state=='menu'){cam.position.set(Math.cos(clock*.12)*24,10,Math.sin(clock*.12)*24);cam.lookAt(0,1.5,0)}
  else if(!paused&&!shopOpen)sim(dt);
+ if(!$('shop').classList.contains('on'))shopOpen=0;
  document.body.classList.toggle('lobby',state=='menu');
- vmUpdate(dt);hud();rd.render(sc,cam)}
+ vmUpdate(dt);if(state=='menu'&&!shopOpen)VM.visible=false;hud();rd.render(sc,cam)}
 requestAnimationFrame(loop);
