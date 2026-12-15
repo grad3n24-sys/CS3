@@ -1,5 +1,6 @@
 /* ---------- оружие: сборка 3D ---------- */
 const stc={},mc={};
+const sm=(c,m,r)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
 const scr=tex(128,128,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(let k=0;k<180;k++){g.strokeStyle=`rgba(${R()<.5?255:0},${R()<.5?255:0},${R()<.5?255:0},.25)`;g.lineWidth=1;g.beginPath();const x=R()*w,y=R()*h;g.moveTo(x,y);g.lineTo(x+R()*14-3,y+R()*3);g.stroke()}},3,3);
 function paint(g,w,h,i){const c1=SK[i][1],c2=SK[i][2],rr=(a,b)=>a+R()*(b-a);
  const gr=st=>{const q=g.createLinearGradient(0,0,w,h*.3);st.forEach((c,k)=>q.addColorStop(k/(st.length-1),c));g.fillStyle=q;g.fillRect(0,0,w,h)};
@@ -30,7 +31,6 @@ function hands(g,w){if(w.med)return;const gl=sm(0x23262e,.1,.8),sl=sm(0x4b5a3a,0
  if(w.k){mk(.05,.06,.07,0,-.02,.04,gl);mk(.06,.06,.4,0,-.1,.3,sl,[.35,0,0])}
  else if(w.s==1){mk(.05,.06,.08,0,-.09,.05,gl);mk(.06,.07,.4,0,-.15,.28,sl,[.3,0,0]);mk(.05,.05,.07,-.03,-.06,0,gl)}
  else{mk(.05,.06,.08,0,-.1,.1,gl);mk(.06,.07,.45,0,-.17,.4,sl,[.3,0,0]);mk(.06,.05,.1,0,-.06,-.37,gl);mk(.06,.06,.5,-.08,-.14,-.1,sl,[.15,-.3,0])}}
-const sm=(c,m,r)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
 function build(id,sk){const key=id+sk;if(mc[key])return mc[key];const w=W[id],g=new T.Group(),ms=[sm(0x20242e,.8,.35),skinMat(sk),sm(new T.Color(SK[sk][2]),.5,.4),sm(0x7a4a24,.1,.7),sm(0xd5dce8,.95,.16),sm(0xd8262c,.2,.5)];
  w.parts.forEach(p=>{const[t,a,b,c,x,y,z,m,r]=p;const q=new T.Mesh(t=='b'?uvs(new T.BoxGeometry(a,b,c),a,b,c,m==1?(w.k?.1:.28):0):t=='c'?new T.CylinderGeometry(a,a,b,12):new T.TorusGeometry(a,b,6,18,c),ms[m]);if(t=='c')q.rotation.x=Math.PI/2;else if(r)q.rotation.set(r[0],r[1],r[2]);q.position.set(x,y,z);g.add(q)});
  if(!w.k){const mz=new T.Box3().setFromObject(g).min.z,f=new T.Mesh(new T.PlaneGeometry(.22,.22),new T.MeshBasicMaterial({color:0xffd070,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false,side:2}));f.position.set(0,.03,mz-.05);f.visible=false;g.add(f);g.userData.f=f;g.userData.mz=mz}
