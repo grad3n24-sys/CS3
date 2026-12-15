@@ -69,7 +69,7 @@ $('qx').onclick=()=>{$('qs').classList.remove('on');$('menu').classList.add('on'
 /* ---------- цикл ---------- */
 showModel(cur());vm.id=null;
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;dust.rotation.y+=dt*.02;dust.position.y=Math.sin(clock*.3)*.4;
  if(state=='menu'){cam.position.set(Math.cos(clock*.12)*24,10,Math.sin(clock*.12)*24);cam.lookAt(0,1.5,0)}
  else if(!paused&&!shopOpen)sim(dt);
  document.body.classList.toggle('lobby',state=='menu');
