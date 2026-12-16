@@ -69,8 +69,9 @@ $('qbtn').onclick=()=>{$('menu').classList.remove('on');qrender();$('qs').classL
 $('qx').onclick=()=>{$('qs').classList.remove('on');$('menu').classList.add('on')};
 /* ---------- цикл ---------- */
 showModel(cur());vm.id=null;
+function dustUp(dt){const p=dust.geometry.attributes.position,a=p.array,v=dust.userData.v||0;for(let i=1;i<a.length;i+=3){a[i]+=v*dt+Math.sin(clock+i)*.002;if(a[i]<0)a[i]+=10;if(a[i]>10)a[i]-=10}p.needsUpdate=true}
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;dust.rotation.y+=dt*.02;dust.position.y=Math.sin(clock*.3)*.4;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;dustUp(dt);
  if(state=='menu'){cam.position.set(Math.cos(clock*.12)*24,10,Math.sin(clock*.12)*24);cam.lookAt(0,1.5,0)}
  else if(!paused&&!shopOpen)sim(dt);
  if(!$('shop').classList.contains('on'))shopOpen=0;
