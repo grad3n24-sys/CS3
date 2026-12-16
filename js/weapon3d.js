@@ -13,12 +13,15 @@ function paint(g,w,h,i){const c1=SK[i][1],c2=SK[i][2],rr=(a,b)=>a+R()*(b-a);
  else if(i==7){g.fillStyle='#111317';g.fillRect(0,0,w,h);g.fillStyle='#e4202e';g.fillRect(0,h*.2,w,h*.12);g.fillRect(0,h*.62,w,h*.18);g.fillStyle='#fff';g.fillRect(0,h*.36,w,3);g.fillRect(0,h*.84,w,2);g.fillStyle='#e4202e';for(let k=0;k<12;k++)g.fillRect(rr(0,w),h*.4,rr(8,30),h*.2)}
  else{gr([c1,c2]);for(let k=0;k<40;k++){g.fillStyle='rgba(255,255,255,.1)';g.fillRect(R()*w,0,2,h)}}
  nz(g,w,h,700,.06)}
-function skinTex(g,w,h,i){g.scale(2,2);paint(g,w/2,h/2,i);g.setTransform(1,0,0,1,0,0);
- for(let k=0;k<320;k++){g.strokeStyle=`rgba(255,255,255,${.04+R()*.1})`;g.lineWidth=1;g.beginPath();const x=R()*w,y=R()*h;g.moveTo(x,y);g.lineTo(x+R()*90-20,y+R()*6-3);g.stroke()}
- for(let k=0;k<160;k++){g.strokeStyle=`rgba(0,0,0,${.05+R()*.1})`;g.lineWidth=1;g.beginPath();const x=R()*w,y=R()*h;g.moveTo(x,y);g.lineTo(x+R()*60-10,y+R()*4-2);g.stroke()}
- let e=g.createLinearGradient(0,0,0,h);e.addColorStop(0,'rgba(0,0,0,.3)');e.addColorStop(.1,'rgba(0,0,0,0)');e.addColorStop(.9,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(0,0,0,.3)');g.fillStyle=e;g.fillRect(0,0,w,h);
- e=g.createLinearGradient(0,0,w,h);e.addColorStop(.38,'rgba(255,255,255,0)');e.addColorStop(.5,'rgba(255,255,255,.14)');e.addColorStop(.62,'rgba(255,255,255,0)');g.fillStyle=e;g.fillRect(0,0,w,h)}
-function skinMat(i){return stc[i]||(stc[i]=new T.MeshPhysicalMaterial({map:tex(1024,512,(g,w,h)=>skinTex(g,w,h,i)),bumpMap:scr,bumpScale:.5,metalness:.6,roughness:.28,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.4}))}
+function skinTex(g,w,h,i){g.scale(4,4);paint(g,w/4,h/4,i);g.setTransform(1,0,0,1,0,0);
+ for(let k=0;k<900;k++){g.strokeStyle=`rgba(255,255,255,${.04+R()*.12})`;g.lineWidth=1+R()*1.5;g.beginPath();const x=R()*w,y=R()*h;g.moveTo(x,y);g.lineTo(x+R()*160-30,y+R()*10-5);g.stroke()}
+ for(let k=0;k<420;k++){g.strokeStyle=`rgba(0,0,0,${.05+R()*.12})`;g.lineWidth=1+R();g.beginPath();const x=R()*w,y=R()*h;g.moveTo(x,y);g.lineTo(x+R()*110-20,y+R()*8-4);g.stroke()}
+ for(let k=0;k<700;k++){g.fillStyle=`rgba(210,216,226,${.25+R()*.4})`;g.fillRect(R()*w,R()*h,1+R()*5,1+R()*2)}
+ for(let k=0;k<14;k++){const x=R()*w,y=R()*h,r=40+R()*120,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba(20,14,8,.22)');q.addColorStop(1,'rgba(20,14,8,0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}
+ g.save();g.globalAlpha=.5;g.fillStyle=(i==1||i==4)?'#1a1d22':'#ffffff';g.font='800 '+(h*.06|0)+'px "Exo 2",sans-serif';g.textBaseline='middle';const t=SK[i][0].toUpperCase();for(let k=0;k<3;k++){g.save();g.translate(w*(.08+k*.32),h*(.2+(k%2)*.55));g.rotate(-.03);g.fillText(t,0,0);g.restore()}g.restore();
+ let e=g.createLinearGradient(0,0,0,h);e.addColorStop(0,'rgba(0,0,0,.34)');e.addColorStop(.1,'rgba(0,0,0,0)');e.addColorStop(.9,'rgba(0,0,0,0)');e.addColorStop(1,'rgba(0,0,0,.34)');g.fillStyle=e;g.fillRect(0,0,w,h);
+ e=g.createLinearGradient(0,0,w,h);e.addColorStop(.38,'rgba(255,255,255,0)');e.addColorStop(.5,'rgba(255,255,255,.16)');e.addColorStop(.62,'rgba(255,255,255,0)');g.fillStyle=e;g.fillRect(0,0,w,h)}
+function skinMat(i){if(stc[i])return stc[i];let rc;const map=tex(2048,1024,(g,w,h)=>{skinTex(g,w,h,i);rc=document.createElement('canvas');rc.width=512;rc.height=256;const r=rc.getContext('2d');r.filter='grayscale(1) contrast(.7) brightness(.8)';r.drawImage(g.canvas,0,0,512,256)});const rt=new T.CanvasTexture(rc);rt.wrapS=rt.wrapT=T.RepeatWrapping;return stc[i]=new T.MeshPhysicalMaterial({map,bumpMap:map,bumpScale:1.4,roughnessMap:rt,roughness:.85,metalness:.55,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.5})}
 const EDGE=sm(0xf6f9ff,1,.06),SPINE=sm(0x7d8693,.9,.3),DK=sm(0x15171d,.8,.4);
 function uvs(g,w,h,d,t){if(!t)return g;const u=g.attributes.uv,s=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let i=0;i<4;i++){const k=f*4+i;u.setXY(k,u.getX(k)*s[f][0]/t,u.getY(k)*s[f][1]/t)}return g}
 function detail(g,w){if(w.med)return;const add=(geo,m,x,y,z,r)=>{const q=new T.Mesh(geo,m);q.position.set(x,y,z);if(r)q.rotation.set(r[0],r[1],r[2]);g.add(q)},B=(a,b,c)=>new T.BoxGeometry(a,b,c);
