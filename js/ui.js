@@ -52,7 +52,8 @@ function jm(e){const r=J.getBoundingClientRect(),dx=e.clientX-(r.left+66),dy=e.c
 J.style.display='grid';J.addEventListener('pointerdown',e=>{jid=e.pointerId;J.setPointerCapture(jid);jm(e)});J.addEventListener('pointermove',e=>{if(e.pointerId==jid)jm(e)});
 ['pointerup','pointercancel'].forEach(t=>J.addEventListener(t,()=>{jid=null;joy.x=joy.y=0;kn.style.transform=''}));
 function rs(){rd.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
-document.querySelectorAll('#mp button').forEach(b=>b.onclick=()=>{buildMap(+b.dataset.m);document.querySelectorAll('#mp button').forEach(x=>x.classList.toggle('on',x==b))});
+const setMap=i=>{buildMap((i+MAPS.length)%MAPS.length);$('mpn').textContent=MN[selMap]};
+$('mpl').onclick=()=>setMap(selMap-1);$('mpr').onclick=()=>setMap(selMap+1);
 /* ---------- квесты ---------- */
 const QD=[['kills','Убей врагов',15,500],['hs','Попади в голову',5,600],['knife','Убей ножом',3,800],['wins','Выиграй раунды',3,700],['lvl','Дойди до уровня',5,1000]];
 let QS,bonus=0;try{QS=JSON.parse(localStorage.ds_q);bonus=+localStorage.ds_b||0}catch(e){}
