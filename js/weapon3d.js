@@ -44,7 +44,7 @@ function build(id,sk){const key=id+sk;if(mc[key])return mc[key];const w=W[id],g=
  return mc[key]=g}
 /* ---------- состояние ---------- */
 const P={x:0,y:0,z:27,vy:0,yaw:0,pitch:0,hp:100,ar:100,money:4500,med:1,heal:0,crouch:0,gnd:1,alive:1,speed:0};
-const inv={slots:['ak47','deagle','karambit'],own:{ak47:1,glock:1,deagle:1,karambit:1,bayonet:1,butterfly:1,bowie:1,falchion:1,pushdagger:1},skin:{}},ammo={};
+const inv={slots:['ak47','deagle','karambit'],own:{ak47:1,glock:1,deagle:1,karambit:1,bayonet:1,butterfly:1,bowie:1,falchion:1,pushdagger:1,combat:1,crowbar:1,baton:1},skin:{}},ammo={};
 let state='menu',paused=0,shopOpen=0,round=1,ctS=0,ttS=0,time=120,bots=[],fx=[],cs=0,cd=0,reloadT=0,scoped=0,punch=0,fireHeld=0,fireEdge=0,jumpReq=0,crT=0,atk=0,clock=0,hmT=0,flT=0,dmT=0,bobT=0,AC,sel='ak47';
 const K={w:0,a:0,s:0,d:0},joy={x:0,y:0},cur=()=>inv.slots[cs];
 function refill(){for(const id in W)if(!W[id].k)ammo[id]={m:W[id].m,r:W[id].rs}}refill();
