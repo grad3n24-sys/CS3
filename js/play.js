@@ -60,6 +60,7 @@ function pl(dt){
  let ix=K.d-K.a+joy.x,iz=K.s-K.w+joy.y;const l=Math.hypot(ix,iz);if(l>1){ix/=l;iz/=l}
  const w=W[cur()],sp=5*(1-.45*P.crouch)*(w.k?1.12:1)*(scoped?.6:1),c=Math.cos(P.yaw),s=Math.sin(P.yaw),vx=(ix*c+iz*s)*sp,vz=(-ix*s+iz*c)*sp;
  P.speed=Math.hypot(vx,vz)/5;mv(P,vx*dt,vz*dt,.32);
+ for(const l of lav)if(P.y<.3&&Math.abs(P.x-l[0])<l[2]/2&&Math.abs(P.z-l[1])<l[3]/2){hurt(14*dt);break}
  if(jumpReq&&P.gnd){P.vy=7.6;P.gnd=0}jumpReq=0;
  P.vy-=22*dt;P.y+=P.vy*dt;const g=gnd(P.x,P.z,P.y);if(P.y<=g&&P.vy<=0){P.y=g;P.vy=0;P.gnd=1}else if(P.y>g+.02)P.gnd=0;
  if(P.heal>0){P.heal-=dt;P.hp=Math.min(100,P.hp+30*dt)}
