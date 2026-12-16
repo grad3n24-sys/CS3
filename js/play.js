@@ -50,7 +50,7 @@ function fire(){const w=W[cur()],a=ammo[w.id];if(cd>0||reloadT>0||(vm.name=='dra
   tracer(v2.clone(),end);spark(end,r.bot?0xff3b3b:0xe8d9b0);if(r.bot)dmg(r.bot,w.d*(r.head?(w.id=='deagle'?3.5:4):1),r.head,w)}
  vm.kick=1;flT=.05;punch+=w.rc*(zs?.4:1);P.yaw+=(R()-.5)*w.rc*.5;snd(1,w.id=='awp'?450:w.s?1500:1100,w.id=='awp'?.35:.13);
  if(w.id=='awp'||w.id=='nova')setTimeout(()=>play('bolt',.5),150);
- bots.forEach(b=>{if(!b.dead&&Math.hypot(b.x-P.x,b.z-P.z)<(w.id=='m4'||w.id=='usp'?25:45)){b.ls=[P.x+(R()-.5)*6,P.z+(R()-.5)*6];b.lt=8}});
+ bots.forEach(b=>{if(!b.dead&&Math.hypot(b.x-P.x,b.z-P.z)<(w.id=='m4'||w.id=='usp'||w.id=='apc9'?25:45)){b.ls=[P.x+(R()-.5)*6,P.z+(R()-.5)*6];b.lt=8}});
  if(!a.m&&a.r)setTimeout(reload,250)}
 function reload(){const w=W[cur()],a=ammo[w.id];if(w.k||reloadT>0||a.m>=w.m||!a.r)return;reloadT=w.rl;scoped=0;play('reload',w.rl);snd(.3,3000,.05)}
 let meds=[];
