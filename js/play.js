@@ -1,15 +1,22 @@
 /* ---------- боты ---------- */
 const NAMES=['Шторм','Кобра','Тень','Волк','Сокол','Гром','Рысь','Ворон','Барс'];
-function botModel(i){const g=new T.Group(),m=c=>new T.MeshStandardMaterial({color:c,roughness:.8});
- const add=(p,w,h,d,x,y,z,c)=>{const q=new T.Mesh(new T.BoxGeometry(w,h,d),m(c));q.position.set(x,y,z);q.castShadow=true;p.add(q);return q};
- const pv=(x,y)=>{const p=new T.Group();p.position.set(x,y,0);g.add(p);return p};
- const top=[0x7a3b1d,0x58602f,0x6d2a2a][i%3],lL=pv(-.13,.8),lR=pv(.13,.8),aL=pv(-.34,1.4),aR=pv(.34,1.4);
- add(lL,.2,.8,.22,0,-.4,0,0x2b2b33);add(lR,.2,.8,.22,0,-.4,0,0x2b2b33);add(g,.55,.7,.3,0,1.15,0,top);add(g,.28,.28,.28,0,1.66,0,0xd9a77a);add(g,.32,.14,.32,0,1.8,0,0x2b2118);
- add(aL,.14,.6,.16,0,-.28,0,top);add(aR,.14,.6,.16,0,-.28,-.1,top);add(aR,.07,.1,.5,0,-.52,-.3,0x1a1a1a);
- add(g,.5,.42,.34,0,1.28,0,0x1d2026);add(g,.3,.1,.06,0,1.68,-.15,0x0e1a24);add(g,.36,.4,.16,0,1.2,.2,0x2a2f22);add(lL,.22,.14,.26,0,-.76,-.02,0x15171d);add(lR,.22,.14,.26,0,-.76,-.02,0x15171d);
- g.userData={lL,lR,aL};return g}
+const CAMO=[['#c2a878','#a08a5a','#8a7448'],['#4f5d3a','#3a4a2a','#6a7a4a'],['#3a3f4a','#2a2e38','#50566a']].map(p=>new T.MeshStandardMaterial({roughness:.9,map:tex(128,128,(g,w,h)=>{g.fillStyle=p[0];g.fillRect(0,0,w,h);for(let k=0;k<30;k++){g.fillStyle=p[1+k%2];g.beginPath();g.ellipse(R()*w,R()*h,6+R()*16,4+R()*9,R()*3,0,TAU);g.fill()}})}));
+const sm_=(c,m,r,e)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r,emissive:e||0,emissiveIntensity:e?1.8:0});
+const BM_={d:sm_(0x1a1c20,.5,.6),v:sm_(0x23282c,0,.8),s:sm_(0xd9a77a,0,.8),h:sm_(0x2a2f22,0,.7),w:sm_(0x6b4423,0,.7),g:sm_(0xff3b3b,0,.5,0xff3b3b),f:new T.MeshBasicMaterial({color:0xffd070,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:2})};
+const BW=['ak47','m4','mp5','scar','g36','ump','m16','famas'];
+function botGun(id){const w=W[id],g=new T.Group(),mm=[BM_.d,BM_.v,BM_.d,BM_.w,BM_.v];w.parts.forEach(p=>{const[t,a,b,c,x,y,z,m,r]=p;const q=new T.Mesh(t=='b'?new T.BoxGeometry(a,b,c):t=='c'?new T.CylinderGeometry(a,a,b,8):new T.TorusGeometry(a,b,5,10,c),mm[m]||BM_.d);if(t=='c')q.rotation.x=Math.PI/2;else if(r)q.rotation.set(r[0],r[1],r[2]);q.position.set(x,y,z);g.add(q)});const mz=new T.Box3().setFromObject(g).min.z,f=new T.Mesh(new T.PlaneGeometry(.3,.3),BM_.f);f.position.set(0,.03,mz-.08);f.visible=false;g.add(f);g.userData.f=f;return g}
+function botModel(i){const g=new T.Group(),cmo=CAMO[i%3];
+ const add=(p,geo,m,x,y,z,sh)=>{const q=new T.Mesh(geo,m);q.position.set(x,y,z);if(sh)q.castShadow=true;p.add(q);return q},B=(a,b,c)=>new T.BoxGeometry(a,b,c),pv=(p,x,y)=>{const q=new T.Group();q.position.set(x,y,0);p.add(q);return q};
+ const leg=s=>{const hip=pv(g,s*.13,.92),kn=pv(hip,0,-.46);add(hip,B(.2,.46,.22),cmo,0,-.23,0,1);add(kn,B(.17,.44,.2),cmo,0,-.22,0,1);add(kn,B(.2,.12,.32),BM_.d,0,-.46,-.05);add(hip,B(.22,.1,.24),BM_.v,0,-.1,0);return[hip,kn]};
+ const[lL,kL]=leg(-1),[lR,kR]=leg(1);
+ add(g,B(.52,.6,.3),cmo,0,1.24,0,1);add(g,B(.55,.48,.34),BM_.v,0,1.28,0,1);for(const x of[-.15,0,.15])add(g,B(.14,.14,.08),BM_.h,x,1.15,-.2);add(g,B(.56,.07,.32),BM_.d,0,.95,0);add(g,B(.34,.42,.16),BM_.h,0,1.28,.25);
+ add(g,B(.26,.28,.26),BM_.s,0,1.69,0,1);add(g,B(.27,.14,.27),BM_.d,0,1.62,0);add(g,B(.34,.12,.36),BM_.h,0,1.84,0,1);add(g,B(.36,.05,.38),BM_.h,0,1.78,0);add(g,B(.28,.07,.05),BM_.g,0,1.72,-.14);
+ const gn=botGun(BW[i%BW.length]);gn.scale.setScalar(.8);gn.position.set(.1,1.3,-.28);g.add(gn);
+ const arm=s=>{const sh=pv(g,s*.33,1.45),el=pv(sh,0,-.3);sh.rotation.x=1.25;sh.rotation.z=s>0?-.12:.35;el.rotation.x=.3;add(sh,B(.14,.3,.16),cmo,0,-.15,0);add(el,B(.12,.28,.14),cmo,0,-.14,0);add(el,B(.1,.1,.12),BM_.d,0,-.3,0)};
+ arm(1);arm(-1);
+ g.userData={lL,lR,kL,kR,mf:gn.userData.f};return g}
 function spawnBot(i,nm){let x,z,k=0;do{x=(R()-.5)*54;z=-28+R()*18}while(!free(x,z)&&k++<60);const g=botModel(i);sc.add(g);bots.push({x,y:0,z,yaw:0,hp:100+Math.min(150,(round-1)*15),dead:0,g,name:nm,cd:1,react:.6,ph:R()*6,wp:null,stuck:0,dtm:0,role:i%3,mh:100+Math.min(150,(round-1)*15),dir:R()<.5?1:-1,sT:R(),stop:0,ls:null,lt:0,seen:0})}
-function shootAt(b,dist,k=1){const L=Math.min(round-1,12),hp=cl(.62+L*.03-dist*.014,.08,.55+L*.03)*(P.crouch>.5?.85:1)*k,h=R()<hp;v1.set(b.x,1.4,b.z);v2.set(P.x+(h?0:(R()-.5)*2),P.y+1.2,P.z+(h?0:(R()-.5)*2));tracer(v1,v2,0xff9a6a);snd(1-dist/45,900,.1);if(h)hurt(8+R()*9+L*.8)}
+function shootAt(b,dist,k=1){if(b.g.userData.mf){b.g.userData.mf.visible=true;b.mft=.06}const L=Math.min(round-1,12),hp=cl(.62+L*.03-dist*.014,.08,.55+L*.03)*(P.crouch>.5?.85:1)*k,h=R()<hp;v1.set(b.x,1.4,b.z);v2.set(P.x+(h?0:(R()-.5)*2),P.y+1.2,P.z+(h?0:(R()-.5)*2));tracer(v1,v2,0xff9a6a);snd(1-dist/45,900,.1);if(h)hurt(8+R()*9+L*.8)}
 function aim(b,tx,tz,k){const ty=Math.atan2(-(tx-b.x),-(tz-b.z));let df=ty-b.yaw;df=Math.atan2(Math.sin(df),Math.cos(df));b.yaw+=df*Math.min(1,k)}
 function go(b,tx,tz,v,dt){const l=Math.hypot(tx-b.x,tz-b.z)||1;mv(b,(tx-b.x)/l*v*dt,(tz-b.z)/l*v*dt,.35)}
 /* роли: 0 штурмовик, 1 обходит с фланга, 2 держит позицию */
@@ -34,7 +41,7 @@ function botAI(b,dt){
     else{const c=wps.filter(w=>Math.hypot(w[0]-b.x,w[1]-b.z)<14);b.wp=c.length?c[R()*c.length|0]:wps[R()*wps.length|0]}
     if(!free(b.wp[0],b.wp[1]))b.wp=wps[R()*wps.length|0]}
    aim(b,b.wp[0],b.wp[1],dt*7);go(b,b.wp[0],b.wp[1],spd*(b.role==2?.7:1),dt);mvd=1;b.stuck=(Math.abs(b.x-px)+Math.abs(b.z-pz))<.2*dt?b.stuck+dt:0}}
- b.g.position.set(b.x,b.y,b.z);b.g.rotation.y=b.yaw;const sw=Math.sin(clock*9+b.ph)*.6*mvd,u=b.g.userData;u.lL.rotation.x=sw;u.lR.rotation.x=-sw;u.aL.rotation.x=-sw*.5}
+ b.g.position.set(b.x,b.y,b.z);b.g.rotation.y=b.yaw;const sw=Math.sin(clock*9+b.ph)*.6*mvd,u=b.g.userData;u.lL.rotation.x=sw;u.lR.rotation.x=-sw;u.kL.rotation.x=-Math.max(0,-sw)*1.2;u.kR.rotation.x=-Math.max(0,sw)*1.2;if(b.mft>0){b.mft-=dt;u.mf.visible=b.mft>0}}
 /* ---------- игрок ---------- */
 function hurt(d){if(!P.alive||state!='play')return;const ab=Math.min(P.ar,d*.5);P.ar-=ab;P.hp-=d-ab*.5;dmT=1;if(P.hp<=0){P.hp=0;P.alive=0;endRound(0,'Вы погибли')}}
 function melee(){if(cd>0)return;const n=atk++%3,names=['s1','s2','st'],dur=n==2?.6:.5;play(names[n],dur);cd=dur+.1;snd(.2,2500,.08);
