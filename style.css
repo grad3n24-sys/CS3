@@ -84,3 +84,6 @@ body.lobby .b,body.lobby .h,body.lobby #wb{display:none!important}
 #c{filter:contrast(1.06) saturate(1.1)}
 #rot{position:fixed;inset:0;z-index:200;background:#05080f;color:#f2b632;font:800 22px 'Exo 2',system-ui;display:none;align-items:center;justify-content:center;text-align:center;padding:20px}
 @media (orientation:portrait){#rot{display:flex}}
+.mp{align-items:stretch;border:1px solid rgba(242,182,50,.35);border-radius:12px;background:var(--pn);padding:4px;gap:4px}
+.mp button{flex:0 0 56px;background:var(--bt)}
+#mpn{flex:1;text-align:center;align-self:center;font-weight:800;font-size:16px;color:var(--gd)}
