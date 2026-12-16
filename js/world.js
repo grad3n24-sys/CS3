@@ -12,21 +12,34 @@ const flr=new T.Mesh(new T.PlaneGeometry(70,70),new T.MeshStandardMaterial());fl
 const dust=new T.Points((()=>{const g=new T.BufferGeometry(),a=[];for(let i=0;i<220;i++)a.push((R()-.5)*60,R()*8,(R()-.5)*60);g.setAttribute('position',new T.Float32BufferAttribute(a,3));return g})(),new T.PointsMaterial({color:0xfff2d0,size:.06,transparent:true,opacity:.55,depthWrite:false}));sc.add(dust);
 const glow=new T.Sprite(new T.SpriteMaterial({map:tex(128,128,(g,w,h)=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,240,200,1)');q.addColorStop(.25,'rgba(255,220,150,.5)');q.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=q;g.fillRect(0,0,w,h)}),blending:T.AdditiveBlending,depthWrite:false,fog:false,transparent:true}));glow.position.set(60,97,37);glow.scale.set(46,46,1);sc.add(glow);
 /* ---------- три карты ---------- */
+const rowK=(z,xs)=>xs.map(x=>[x,z,7,2.6,2.6,1]);
+const MN=['ПУСТЫНЯ','ПОРТ','СТАНЦИЯ','ХРАМ','МЕТРО','ЗАВОД','НЕОН','ВУЛКАН'];
 const MAPS=[
-{sky:['#4a95e0','#a9d4f5','#f2e4c4'],fog:0xe6dcc2,fl:'#d8b87c',wl:'#c99d68',cr:'#8a5b2c',pc:'#3cc3e0',sun:0xfff0d2,si:1.2,hc:[0xdbeaff,0xb58b55],seed:7,C:14,B:6,
- W:[[0,-13,12,1.2,2.2],[0,15,10,1.2,2.2],[-11,1,1.2,9,2.2],[11,1,1.2,9,2.2],[-26,-4,6,1.2,3],[26,-4,6,1.2,3],[-4,-26,1.2,6,3],[6,-22,10,1.2,3]],
- Bd:[[-19,-17,12,9,4.5,'s'],[19,-17,12,9,4.5,'s'],[-21,12,9,11,4.5,'e'],[21,12,9,11,4.5,'w']],
- P:[[-6,-6],[6,-6],[-6,6],[6,6]],pl:[[0,0,6,6]],D:[[-25.5,-25.5,'x+',4]]},
-{sky:['#1f2a44','#7a5a6a','#f0a060'],fog:0x8a6f6a,fl:'#74767c',wl:'#8e9199',cr:'#2f5f9a',corr:1,bc:0xb8402a,pc:'#4a6a8a',sun:0xffb27a,si:1.1,hc:[0xb0a0c0,0x5a4a4a],seed:21,C:3,B:10,
- W:[[0,-6,10,1.2,4],[-27,6,5,1.2,4],[27,6,5,1.2,4]],
- Bd:[[0,-24,16,8,5,'s']],
- K:[[-20,-14,7,2.6,2.6,1],[-10,-14,7,2.6,2.6,1],[10,-14,7,2.6,2.6,1],[20,-14,7,2.6,2.6,1],[-20,-14,7,2.6,2.6,1,2.6],[20,-14,7,2.6,2.6,1,2.6],[-22,-2,2.6,8,2.6,1],[22,-2,2.6,8,2.6,1],[-10,4,7,2.6,2.6,1],[10,4,7,2.6,2.6,1],[0,10,2.6,7,2.6,1],[-18,14,7,2.6,2.6,1],[18,14,7,2.6,2.6,1],[-6,16,2.6,6,2.6,1]],
- P:[[-5,0],[5,0]],D:[[-26,23,'x+',5],[26,23,'x-',5]]},
-{sky:['#5f9bd6','#cfe5f5','#ffffff'],fog:0xdbe8f1,fl:'#e9f0f6',wl:'#9ccfe8',cr:'#7b5a3a',bc:0x2f6fb0,pc:'#8fd8f0',sun:0xffffff,si:1.3,hc:[0xe0f0ff,0xc0d0e0],seed:33,C:10,B:4,
- W:[[-12,-12,12,1.5,3.5],[12,-12,12,1.5,3.5],[-18,2,1.5,12,3.5],[18,2,1.5,12,3.5],[0,18,14,1.5,3.5]],
- Bd:[[0,-24,14,8,5,'s'],[-24,-22,8,8,4.5,'e'],[24,-22,8,8,4.5,'w']],
- K:[[-4,-4,3,3,4,0],[4,-6,3,3,4,0],[-8,8,3,3,4,0],[10,6,3,3,4,0],[-24,10,3,3,4,0],[24,10,3,3,4,0]],
- P:[[0,-9]],pl:[[0,3,12,9]],D:[[26,26,'x-',4],[-26,26,'x+',4]]}];
+{sky:['#4a95e0','#a9d4f5','#f2e4c4'],fog:0xe6dcc2,fl:'#d8b87c',wl:'#c99d68',cr:'#8a5b2c',pc:'#3cc3e0',sun:0xfff0d2,si:1.2,hc:[0xdbeaff,0xb58b55],seed:7,C:10,B:4,
+ W:[[-7,-11,8,1.2,3.5],[7,-11,8,1.2,3.5],[-7,11,8,1.2,3.5],[7,11,8,1.2,3.5],[-11,-7,1.2,8,3.5],[-11,7,1.2,8,3.5],[11,-7,1.2,8,3.5],[11,7,1.2,8,3.5]],
+ P:[[-17,-17],[17,-17],[-17,17],[17,17],[-17,0],[17,0],[0,-17],[0,17]],pl:[[0,0,6,6]],
+ Bd:[[-24,-20,8,8,4,'e'],[24,-20,8,8,4,'w'],[-25,10,7,9,4,'e']],D:[[24,25,'x-',4]]},
+{sky:['#1f2a44','#7a5a6a','#f0a060'],fog:0x8a6f6a,fl:'#74767c',wl:'#8e9199',cr:'#2f5f9a',corr:1,bc:0xb8402a,pc:'#4a6a8a',sun:0xffb27a,si:1.1,hc:[0xb0a0c0,0x5a4a4a],seed:21,B:12,
+ K:[...rowK(-18,[-20,-10,0,10,20]),...rowK(-8,[-16,-4,8,20]),...rowK(2,[-20,-8,4,16]),...rowK(12,[-18,-6,10]),[4,2,7,2.6,2.6,1,2.6],[-10,-18,7,2.6,2.6,1,2.6]],
+ Bd:[[0,-26,14,6,5,'s']],P:[[-26,-2],[26,-2]],D:[[-26,24,'x+',5],[26,24,'x-',5]]},
+{sky:['#5f9bd6','#cfe5f5','#ffffff'],fog:0xdbe8f1,fl:'#e9f0f6',wl:'#9ccfe8',cr:'#7b5a3a',bc:0x2f6fb0,pc:'#8fd8f0',sun:0xffffff,si:1.3,hc:[0xe0f0ff,0xc0d0e0],seed:33,C:6,B:3,
+ Bd:[[-18,-16,12,10,4.5,'s'],[18,-16,12,10,4.5,'s'],[0,-25,10,6,4.5,'s'],[-20,8,10,12,4.5,'e'],[20,8,10,12,4.5,'w']],pl:[[0,0,10,8]],
+ K:[[-6,-4,3,3,3,0],[6,4,3,3,3,0],[0,-8,3,3,3,0]],Cy:[[0,12,.8,12,0x888e96]],D:[[26,26,'x-',4],[-26,26,'x+',4]]},
+{sky:['#6fb0a0','#a8d0a0','#e8f0b0'],fog:0x7ea07a,fn:[25,80],fl:'#4f7a3a',wl:'#6f7d5a',cr:'#5a4630',bc:0x3a5a2a,pc:'#3a8a7a',sun:0xfff0b0,si:1,hc:[0xcfe8c0,0x4a6a3a],hi:.65,seed:41,C:8,
+ Z:[[0,-4,13,5]],W:[[-14,-2,1.2,8,2.5],[14,-2,1.2,8,2.5],[-8,6,6,1.2,3],[8,6,6,1.2,3],[0,-24,12,1.2,3.5]],Bd:[[-22,-14,7,7,3.5,'e']],
+ Cy:[[-20,-20,.6,5,0x5a3b1e,0x2f6b2a],[-12,-24,.6,5,0x5a3b1e,0x2f6b2a],[12,-24,.6,5,0x5a3b1e,0x2f6b2a],[22,-18,.6,5,0x5a3b1e,0x2f6b2a],[-24,-6,.6,5,0x5a3b1e,0x2f6b2a],[24,-4,.6,5,0x5a3b1e,0x2f6b2a],[-20,8,.6,5,0x5a3b1e,0x2f6b2a],[20,8,.6,5,0x5a3b1e,0x2f6b2a],[-10,14,.6,5,0x5a3b1e,0x2f6b2a],[10,14,.6,5,0x5a3b1e,0x2f6b2a],[-26,18,.6,5,0x5a3b1e,0x2f6b2a],[26,18,.6,5,0x5a3b1e,0x2f6b2a],[-6,-16,.6,5,0x5a3b1e,0x2f6b2a],[6,-16,.6,5,0x5a3b1e,0x2f6b2a]]},
+{sky:['#0a0d14','#161c26','#222a36'],fog:0x161a20,fn:[18,65],fl:'#3a3f46',wl:'#4c565f',cr:'#2c5aa0',corr:1,bc:0x6a5a2a,pc:'#3a4a5a',sun:0xaabbdd,si:.35,hc:[0xaab8d0,0x3a4048],hi:.9,seed:55,C:2,B:4,ceil:1,nd:1,
+ W:[[-10,-21,1.2,12,5],[-10,-3,1.2,12,5],[-10,17,1.2,8,5],[10,-24,1.2,6,5],[10,-8,1.2,14,5],[10,12,1.2,10,5]],
+ P:[[-4,-20],[4,-12],[-4,-4],[4,4],[-4,12],[4,18]],K:[[-20,-18,5,14,3.2,1],[20,14,5,14,3.2,1],[-18,-8,3,6,1.2,1],[18,4,3,6,1.2,1],[-20,10,6,3,1.2,1],[20,-18,6,3,1.2,1]]},
+{sky:['#3c2f4a','#c4694a','#ffb36b'],fog:0xb4806a,fn:[35,100],fl:'#5c5a58',wl:'#8a6a50',cr:'#a0522d',bc:0xc0521e,pc:'#4a6a7a',sun:0xff9a4a,si:1.2,hc:[0xffd0a0,0x6a4a3a],seed:63,C:4,B:8,
+ Cy:[[-18,-16,3.6,7,0xc9ccd2],[0,-20,3.6,7,0xc9ccd2],[18,-16,3.6,7,0xc9ccd2],[-20,2,2.4,5,0x8a3a2a],[20,2,2.4,5,0x8a3a2a],[-10,10,1.8,4,0x3a6a8a],[10,10,1.8,4,0x3a6a8a],[0,0,2.2,9,0x9a9fa8]],
+ K:[[-9,-6,10,1.2,1.4,1],[9,-6,10,1.2,1.4,1],[0,8,12,1.2,1.4,1]],W:[[-6,-12,1.2,8,3.5],[6,-12,1.2,8,3.5]],D:[[-24,24,'x+',4],[24,24,'x-',4]]},
+{sky:['#05050f','#1a1038','#3b1a6a'],fog:0x0a0a1a,fn:[30,90],fl:'#15151f',wl:'#262a44',cr:'#1c2a3a',bc:0x00ffd0,pc:'#2a1a5a',sun:0x8a8aff,si:.35,hc:[0x6a6aff,0x2a1a4a],hi:.7,seed:71,B:2,
+ Bd:[[-18,-18,10,10,6,'s'],[0,-20,8,8,6,'s'],[18,-18,10,10,6,'s'],[-18,0,10,10,6,'e'],[18,0,10,10,6,'w'],[-18,16,8,8,5,'e'],[18,16,8,8,5,'w']],
+ E:[[0,0,2,2,6,0xff2dd0],[-8,-8,1,1,5,0x00e5ff],[8,-8,1,1,5,0x00e5ff],[-8,8,1,1,5,0xffe600],[8,8,1,1,5,0xffe600],[0,-10,1,1,4,0x00ff88],[0,10,1,1,4,0x00ff88]]},
+{sky:['#2a0a0a','#8a2a10','#ff7a2a'],fog:0x6a2a1a,fn:[25,85],fl:'#2a2220',wl:'#4a3a36',cr:'#3a2a24',bc:0x8a3a1a,pc:'#5a2a1a',sun:0xff7a3a,si:.9,hc:[0xff9a6a,0x3a1a10],hi:.45,seed:83,C:6,
+ L:[[0,-4,14,10],[-22,-14,8,6],[22,10,8,8],[-20,12,6,5]],Z:[[0,-4,6,3]],
+ K:[[-8,-14,4,4,3,0],[8,-14,4,4,3,0],[-14,0,4,4,3.5,0],[14,-12,4,4,3,0],[-10,18,4,4,3,0],[12,16,4,4,3,0]],W:[[-6,8,10,1.5,3],[8,-22,1.5,8,3.5],[-14,-22,8,1.5,3.5]]}];
 const MC=[];let mo=[],selMap=0,col=[],sd=7;const sr=()=>(sd=sd*16807%2147483647)/2147483647;
 function mats(i){if(MC[i])return MC[i];const m=MAPS[i];return MC[i]={
  FL:mt(tex(256,256,(g,w,h)=>{g.fillStyle=m.fl;g.fillRect(0,0,w,h);nz(g,w,h,900,.07);g.strokeStyle='rgba(0,0,0,.2)';g.lineWidth=2;for(let k=0;k<=w;k+=64){g.beginPath();g.moveTo(k,0);g.lineTo(k,h);g.moveTo(0,k);g.lineTo(w,k);g.stroke()}},17,17),.95,.5),
@@ -44,15 +57,23 @@ function deco(M){for(let k=0;k<26;k++){const a=k/26*TAU,r=44+sr()*10,w=6+sr()*8,
 function wall(cx,cz,L,hor,h,gap,M){const t=1.2,wb=(x,z,w,d)=>{box(x,z,w,d,h,M.WL);trim(x,z,w,d,h,M)};if(!gap)return hor?wb(cx,cz,L,t):wb(cx,cz,t,L);const s=(L-3.4)/2,o=L/2-s/2;if(hor){wb(cx-o,cz,s,t);wb(cx+o,cz,s,t)}else{wb(cx,cz-o,t,s);wb(cx,cz+o,t,s)}}
 function bld(cx,cz,w,d,h,side,M){wall(cx,cz-d/2,w,1,h,side=='n',M);wall(cx,cz+d/2,w,1,h,side=='s',M);wall(cx-w/2,cz,d,0,h,side=='w',M);wall(cx+w/2,cz,d,0,h,side=='e',M)}
 function deck(x,z,dir,n,M){box(x,z,6,6,n*.5,M.CR,6);const sx=dir=='x+'?1:dir=='x-'?-1:0,sz=dir=='z+'?1:dir=='z-'?-1:0;for(let j=1;j<n;j++){const dd=3+1.2*(n-1-j)+.6;box(x+sx*dd,z+sz*dd,sx?1.2:2.4,sz?1.2:2.4,j*.5,M.CR,2)}}
+const lav=[],CM={},EM={};
+const cm=c=>CM[c]||(CM[c]=new T.MeshStandardMaterial({color:c,roughness:.75}));
+const em=c=>EM[c]||(EM[c]=new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.6}));
+function cyl(x,z,r,h,c,lf){const q=new T.Mesh(new T.CylinderGeometry(r,r,h,18),cm(c));q.position.set(x,h/2,z);q.castShadow=q.receiveShadow=true;sc.add(q);mo.push(q);col.push({x0:x-r*.85,x1:x+r*.85,z0:z-r*.85,z1:z+r*.85,h});if(lf){const l=new T.Mesh(new T.ConeGeometry(r*3.4,h*.8,10),cm(lf));l.position.set(x,h*.95,z);l.castShadow=true;sc.add(l);mo.push(l)}}
 function buildMap(i){selMap=i;const m=MAPS[i],M=mats(i);mo.forEach(o=>{sc.remove(o);o.geometry.dispose()});mo=[];col.length=0;sd=m.seed;
- flr.material=M.FL;sc.background=M.sky;sc.fog.color.setHex(m.fog);sun.color.setHex(m.sun);sun.intensity=m.si;hemi.color.setHex(m.hc[0]);hemi.groundColor.setHex(m.hc[1]);
+ flr.material=M.FL;sc.background=M.sky;sc.fog.color.setHex(m.fog);sun.color.setHex(m.sun);sun.intensity=m.si;hemi.color.setHex(m.hc[0]);hemi.groundColor.setHex(m.hc[1]);hemi.intensity=m.hi||.5;sc.fog.near=m.fn?m.fn[0]:40;sc.fog.far=m.fn?m.fn[1]:110;
  const es=new T.Scene();es.add(new T.Mesh(new T.SphereGeometry(20,24,12),new T.MeshBasicMaterial({map:M.sky,side:T.BackSide})));if(sc.environment)sc.environment.dispose();sc.environment=pmrem.fromScene(es).texture;
  [[0,-30.5,62,1],[0,30.5,62,1],[-30.5,0,1,62],[30.5,0,1,62]].forEach(a=>{box(a[0],a[1],a[2],a[3],7,M.WL);trim(a[0],a[1],a[2],a[3],7,M)});
- m.W.forEach(a=>{box(a[0],a[1],a[2],a[3],a[4],M.WL);trim(a[0],a[1],a[2],a[3],a[4],M)});(m.P||[]).forEach(a=>box(a[0],a[1],2,2,6,M.WL));(m.pl||[]).forEach(a=>box(a[0],a[1],a[2],a[3],.5,M.PM));
- (m.K||[]).forEach(a=>box(a[0],a[1],a[2],a[3],a[4],a[5]?M.CR:M.WL,Math.max(a[2],a[3]),a[6]||0));(m.Bd||[]).forEach(a=>bld(a[0],a[1],a[2],a[3],a[4],a[5],M));(m.D||[]).forEach(a=>deck(a[0],a[1],a[2],a[3],M));
+ (m.W||[]).forEach(a=>{box(a[0],a[1],a[2],a[3],a[4],M.WL);trim(a[0],a[1],a[2],a[3],a[4],M)});(m.P||[]).forEach(a=>box(a[0],a[1],2,2,6,M.WL));(m.pl||[]).forEach(a=>box(a[0],a[1],a[2],a[3],.5,M.PM));
+ (m.K||[]).forEach(a=>box(a[0],a[1],a[2],a[3],a[4],a[5]?M.CR:M.WL,Math.max(a[2],a[3]),a[6]||0));(m.Bd||[]).forEach(a=>bld(a[0],a[1],a[2],a[3],a[4],a[5],M));
+ (m.E||[]).forEach(a=>box(a[0],a[1],a[2],a[3],a[4],em(a[5]),4));(m.Cy||[]).forEach(a=>cyl(a[0],a[1],a[2],a[3],a[4],a[5]));
+ (m.Z||[]).forEach(a=>{for(let t=0;t<a[3];t++){const w=a[2]-t*2.4;box(a[0],a[1],w,w,.5*(t+1),M.WL,6)}});
+ lav.length=0;(m.L||[]).forEach(a=>{const q=new T.Mesh(new T.PlaneGeometry(a[2],a[3]),new T.MeshBasicMaterial({color:0xff5a1a}));q.rotation.x=-Math.PI/2;q.position.set(a[0],.04,a[1]);sc.add(q);mo.push(q);lav.push(a)});
+ if(m.ceil){const q=new T.Mesh(new T.BoxGeometry(64,.5,64),cm(0x111418));q.position.set(0,6.6,0);sc.add(q);mo.push(q);for(let x=-18;x<=18;x+=18)for(let z=-24;z<=24;z+=12){const l=new T.Mesh(new T.BoxGeometry(3,.15,.6),em(0xcfe8ff));l.position.set(x,6.3,z);sc.add(l);mo.push(l)}}(m.D||[]).forEach(a=>deck(a[0],a[1],a[2],a[3],M));
  for(let k=0;k<(m.C||0);k++){const x=(sr()-.5)*54,z=(sr()-.5)*54,s=1.4+sr()*1.1;if(Math.abs(x)<4&&z>22)continue;box(x,z,s,s,Math.min(s,2.2),M.CR,s)}
  for(let k=0;k<(m.B||0);k++){const x=(sr()-.5)*52,z=(sr()-.5)*52;if(Math.abs(x)<4&&z>22)continue;barrel(x,z,M)}
- deco(M);wps.length=0;while(wps.length<40){const x=(R()-.5)*56,z=(R()-.5)*56;if(free(x,z))wps.push([x,z])}}
+ if(!m.nd)deco(M);wps.length=0;while(wps.length<40){const x=(R()-.5)*56,z=(R()-.5)*56;if(free(x,z))wps.push([x,z])}}
 function hit(x,z,r,y){for(const b of col)if(b.h>y+.6&&x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r)return 1;return 0}
 function mv(e,dx,dz,r){if(!hit(e.x+dx,e.z,r,e.y))e.x+=dx;if(!hit(e.x,e.z+dz,r,e.y))e.z+=dz}
 function gnd(x,z,y,r=.3){let g=0;for(const b of col)if(b.h<=y+.6&&x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r)g=Math.max(g,b.h);return g}
