@@ -59,7 +59,7 @@ const vm={name:'',t:9,dur:1,kick:0,m:null};
 const tr_=new T.Mesh(new T.PlaneGeometry(.8,.09),new T.MeshBasicMaterial({color:0xbfe6ff,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:2}));cam.add(tr_);tr_.position.set(0,-.08,-.55);
 function play(n,d){vm.name=n;vm.t=0;vm.dur=d}
 function showModel(id){while(VM.children.length)VM.remove(VM.children[0]);vm.m=build(id,inv.skin[id]||0);VM.add(vm.m)}
-function setSlot(i,f){if(i==cs&&!f)return;cs=i;reloadT=0;scoped=0;showModel(cur());const kk=W[cur()].k;play(kk?'ins':'draw',kk?1.6:.45)}
+function setSlot(i,f){if(i==cs&&!f)return;cs=i;reloadT=0;relT=0;meleeT=0;boltT=0;scoped=0;showModel(cur());const kk=W[cur()].k;play(kk?'ins':'draw',kk?1.6:.45)}
 const base=w=>w.k?[.22,-.2,-.5,.45,.1,0,1.3]:w.s?[.16,-.15,-.4,.02,.04,0,.85]:[.18,-.2,-.32,.02,.07,0,.62];
 function vmUpdate(dt){const w=W[shopOpen?sel:cur()];if(shopOpen&&vm.id!=sel){showModel(sel);vm.id=sel;play(W[sel].k?'ins':'draw',W[sel].k?3.2:.5)}
  if(shopOpen&&w.k&&vm.t>vm.dur+1.2)play('ins',3.2);
@@ -85,7 +85,8 @@ function vmUpdate(dt){const w=W[shopOpen?sel:cur()];if(shopOpen&&vm.id!=sel){sho
  VM.visible=state!='menu'||shopOpen?!(scoped&&W[cur()].z>1.5&&!shopOpen):0}
 /* ---------- эффекты ---------- */
 const v1=new T.Vector3(),v2=new T.Vector3();
-function tracer(a,b,c=0xffe08a){const l=a.distanceTo(b),q=new T.Mesh(new T.BoxGeometry(.012,.012,l),new T.MeshBasicMaterial({color:c,transparent:true}));q.position.copy(a).add(b).multiplyScalar(.5);q.lookAt(b);sc.add(q);fx.push({o:q,t:.07,l:.07})}
-function spark(p,c){const q=new T.Mesh(new T.SphereGeometry(.07,6,6),new T.MeshBasicMaterial({color:c,transparent:true}));q.position.copy(p);sc.add(q);fx.push({o:q,t:.3,l:.3,g:5})}
+const TG=new T.BoxGeometry(.012,.012,1),SG=new T.SphereGeometry(.07,6,6);
+function tracer(a,b,c=0xffe08a){const q=new T.Mesh(TG,new T.MeshBasicMaterial({color:c,transparent:true}));q.scale.z=a.distanceTo(b);q.position.copy(a).add(b).multiplyScalar(.5);q.lookAt(b);sc.add(q);fx.push({o:q,t:.07,l:.07})}
+function spark(p,c){const q=new T.Mesh(SG,new T.MeshBasicMaterial({color:c,transparent:true}));q.position.copy(p);sc.add(q);fx.push({o:q,t:.3,l:.3,g:5})}
 function feed(t){const d=document.createElement('div');d.textContent=t;$('feed').appendChild(d);setTimeout(()=>d.remove(),4000)}
 let banT;function banner(a,b){$('bt1').textContent=a;$('bt2').textContent=b||'';$('ban').style.opacity=1;clearTimeout(banT);banT=setTimeout(()=>$('ban').style.opacity=0,2600)}
