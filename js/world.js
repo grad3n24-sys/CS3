@@ -68,7 +68,7 @@ const lav=[],CM={},EM={};
 const cm=c=>CM[c]||(CM[c]=new T.MeshStandardMaterial({color:c,roughness:.75}));
 const em=c=>EM[c]||(EM[c]=new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.6}));
 function cyl(x,z,r,h,c,lf){const q=new T.Mesh(new T.CylinderGeometry(r,r,h,18),cm(c));q.position.set(x,h/2,z);q.castShadow=q.receiveShadow=true;sc.add(q);mo.push(q);col.push({x0:x-r*.85,x1:x+r*.85,z0:z-r*.85,z1:z+r*.85,h});if(lf){const l=new T.Mesh(new T.ConeGeometry(r*3.4,h*.8,10),cm(lf));l.position.set(x,h*.95,z);l.castShadow=true;sc.add(l);mo.push(l)}}
-function buildMap(i){selMap=i;const m=MAPS[i],M=mats(i);mo.forEach(o=>{sc.remove(o);o.geometry.dispose()});mo=[];col.length=0;sd=m.seed;
+function buildMap(i){selMap=i;const m=MAPS[i],M=mats(i);mo.forEach(o=>{sc.remove(o);if(o.isSprite)o.material.dispose();else o.geometry.dispose()});mo=[];col.length=0;sd=m.seed;
  flr.material=M.FL;sc.background=M.sky;sc.fog.color.setHex(m.fog);sun.color.setHex(m.sun);sun.intensity=m.si;hemi.color.setHex(m.hc[0]);hemi.groundColor.setHex(m.hc[1]);hemi.intensity=m.hi||.5;rim.intensity=.1+.25*m.si;const pt=m.pt||{c:0xfff2d0,s:.06,v:.05,n:220};dust.material.color.setHex(pt.c);dust.material.size=pt.s;dust.userData.v=pt.v;dust.geometry.setDrawRange(0,pt.n);sc.fog.near=m.fn?m.fn[0]:40;sc.fog.far=m.fn?m.fn[1]:110;
  const es=new T.Scene();es.add(new T.Mesh(new T.SphereGeometry(20,24,12),new T.MeshBasicMaterial({map:M.sky,side:T.BackSide})));if(sc.environment)sc.environment.dispose();sc.environment=pmrem.fromScene(es).texture;
  [[0,-30.5,62,1],[0,30.5,62,1],[-30.5,0,1,62],[30.5,0,1,62]].forEach(a=>{box(a[0],a[1],a[2],a[3],7,M.WL);trim(a[0],a[1],a[2],a[3],7,M)});
@@ -84,6 +84,7 @@ function buildMap(i){selMap=i;const m=MAPS[i],M=mats(i);mo.forEach(o=>{sc.remove
  if(!m.nd&&m.si>.8)for(let k=0;k<10;k++){const a=k/10*TAU,q=new T.Sprite(clM.clone());q.material.color.set(m.sky[2]);q.position.set(Math.cos(a)*90,38+sr()*16,Math.sin(a)*90);q.scale.set(50+sr()*30,22,1);sc.add(q);mo.push(q)}
  if(!m.nd)deco(M);wps.length=0;while(wps.length<40){const x=(R()-.5)*56,z=(R()-.5)*56;if(free(x,z))wps.push([x,z])}}
 function hit(x,z,r,y){for(const b of col)if(b.h>y+.6&&x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r)return 1;return 0}
+function unstick(e,r){if(!hit(e.x,e.z,r,e.y))return;for(let d=.25;d<3;d+=.25)for(let a=0;a<12;a++){const x=e.x+Math.cos(a*.5236)*d,z=e.z+Math.sin(a*.5236)*d;if(!hit(x,z,r,e.y)){e.x=x;e.z=z;return}}}
 function mv(e,dx,dz,r){if(!hit(e.x+dx,e.z,r,e.y))e.x+=dx;if(!hit(e.x,e.z+dz,r,e.y))e.z+=dz}
 function gnd(x,z,y,r=.3){let g=0;for(const b of col)if(b.h<=y+.6&&x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r)g=Math.max(g,b.h);return g}
 const free=(x,z)=>Math.abs(x)<28&&Math.abs(z)<28&&!hit(x,z,.6,0);
