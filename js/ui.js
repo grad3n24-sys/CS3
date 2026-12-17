@@ -18,19 +18,19 @@ function shopRender(){let h='';GROUPS.forEach(([t,ids])=>{h+=`<h4>${t}</h4>`;ids
 function openShop(){shopOpen=1;$('shop').classList.add('on');vm.id=null;sel=cur();shopRender();document.exitPointerLock&&document.exitPointerLock()}
 function closeShop(){shopOpen=0;$('shop').classList.remove('on');showModel(cur());if(state!='menu'){const k=W[cur()].k;play(k?'ins':'draw',k?1.6:.45)}if(state=='menu')$('menu').classList.add('on')}
 $('sl').onclick=e=>{const r=e.target.closest('.row');if(r){sel=r.dataset.id;vm.id=null;shopRender()}};
-$('sk').onclick=e=>{const i=e.target.dataset.i;if(i!=null){inv.skin[sel]=+i;vm.id=null;shopRender()}};
-$('sb').onclick=()=>{const w=W[sel];if(w.med){if(P.money<w.p)return;P.money-=w.p;P.med++;shopRender();return}if(!inv.own[sel]){if(P.money<w.p)return;P.money-=w.p;inv.own[sel]=1}inv.slots[w.s]=sel;if(!w.k)ammo[sel]={m:w.m,r:w.rs};cs=w.s;play(w.k?'s1':'draw',.5);shopRender()};
+$('sk').onclick=e=>{const i=e.target.dataset.i;if(i!=null){inv.skin[sel]=+i;vm.id=null;save();shopRender()}};
+$('sb').onclick=()=>{const w=W[sel];if(w.med){if(P.money<w.p)return;P.money-=w.p;P.med++;save();shopRender();return}if(!inv.own[sel]){if(P.money<w.p)return;P.money-=w.p;inv.own[sel]=1;if(!w.k)ammo[sel]={m:w.m,r:w.rs}}inv.slots[w.s]=sel;setSlot(w.s,1);play(w.k?'s1':'draw',.5);save();shopRender()};
 $('sx').onclick=closeShop;
 $('shopb').onclick=()=>{if(state!='menu'){paused=1;openShop()}};
 $('arsm').onclick=()=>{$('menu').classList.remove('on');openShop()};
 /* ---------- меню/пауза ---------- */
-function start(){if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}$('menu').classList.remove('on');round=1;ctS=ttS=0;P.money=Math.max(P.money,4500+bonus);P.med=Math.max(P.med,1);paused=0;startRound();try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
+function start(){if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}$('menu').classList.remove('on');round=1;ctS=ttS=0;paused=0;startRound();try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
 $('play').onclick=start;
 $('pausb').onclick=()=>{if(state=='menu')return;paused=1;$('ps').textContent=`Убийств: ${bots.filter(b=>b.dead).length} · Раунд ${round}`;$('pz').classList.add('on');document.exitPointerLock&&document.exitPointerLock()};
 $('pc').onclick=()=>{paused=0;$('pz').classList.remove('on')};
 $('pa').onclick=()=>{$('pz').classList.remove('on');openShop()};
-$('pr').onclick=()=>{$('pz').classList.remove('on');P.money=4500;start()};
-$('pm').onclick=()=>{$('pz').classList.remove('on');paused=0;state='menu';bots.forEach(b=>sc.remove(b.g));bots=[];meds.forEach(m=>sc.remove(m));meds=[];$('menu').classList.add('on')};
+$('pr').onclick=()=>{$('pz').classList.remove('on');P.money=4500+bonus;P.med=1;save();start()};
+$('pm').onclick=()=>{$('pz').classList.remove('on');paused=0;state='menu';bots.forEach(b=>{disp(b.g);sc.remove(b.g)});bots=[];meds.forEach(m=>{disp(m,1);sc.remove(m)});meds=[];save();$('menu').classList.add('on')};
 const _cs=closeShop;closeShop=function(){_cs();if(state!='menu'){paused=0}};$('sx').onclick=closeShop;
 /* ---------- управление ---------- */
 let lk=null;const L=$('look'),sensV=()=>+$('sens').value*.0009;
@@ -64,16 +64,20 @@ function qchk(i,was){const s=QS[i];if(!was&&s.p>=s.t)banner('КВЕСТ ВЫПО
 function qadd(k,n){QD.forEach((q,i)=>{if(q[0]==k){const was=QS[i].p>=QS[i].t;QS[i].p+=n;qchk(i,was)}});qsave()}
 function qmax(k,v){QD.forEach((q,i)=>{if(q[0]==k){const was=QS[i].p>=QS[i].t;QS[i].p=Math.max(QS[i].p,v);qchk(i,was)}});qsave()}
 function qrender(){$('ql').innerHTML=QD.map((q,i)=>{const s=QS[i],pr=Math.min(s.p,s.t);return`<div class="q"><div><b>${q[1]} ${pr}/${s.t}</b><em>+$${qrew(i)}</em></div><div class="qb"><i style="width:${pr/s.t*100}%"></i></div>${s.p>=s.t?`<button data-i="${i}">ЗАБРАТЬ НАГРАДУ</button>`:''}</div>`}).join('')}
-$('ql').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const r=qrew(i);bonus+=r;P.money+=r;QS[i].p=0;QS[i].t=Math.round(QS[i].t*1.6);qsave();qrender()};
+$('ql').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const r=qrew(i);bonus+=r;P.money+=r;QS[i].p=0;QS[i].t=Math.round(QS[i].t*1.6);qsave();save();qrender()};
 $('qbtn').onclick=()=>{$('menu').classList.remove('on');qrender();$('qs').classList.add('on')};
 $('qx').onclick=()=>{$('qs').classList.remove('on');$('menu').classList.add('on')};
+/* ---------- сохранение ---------- */
+function save(){try{localStorage.ds_s=JSON.stringify({m:P.money,own:inv.own,sl:inv.slots,sk:inv.skin,med:P.med})}catch(e){}}
+try{const d=JSON.parse(localStorage.ds_s);P.money=Number.isFinite(d.m)?d.m:4500+bonus;P.med=Number.isFinite(d.med)?d.med:1;Object.assign(inv.own,d.own);Object.assign(inv.skin,d.sk);if(d.sl&&d.sl.length==3&&d.sl.every(id=>W[id]))inv.slots=d.sl}catch(e){P.money=4500+bonus}
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 /* ---------- цикл ---------- */
 showModel(cur());vm.id=null;
 function dustUp(dt){const p=dust.geometry.attributes.position,a=p.array,v=dust.userData.v||0;for(let i=1;i<a.length;i+=3){a[i]+=v*dt+Math.sin(clock+i)*.002;if(a[i]<0)a[i]+=10;if(a[i]>10)a[i]-=10}p.needsUpdate=true}
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;dustUp(dt);
+function loop(now){requestAnimationFrame(loop);const real=Math.min(.25,(now-last)/1000),dt=Math.min(.05,real);last=now;clock+=dt;dustUp(dt);
  if(state=='menu'){cam.position.set(Math.cos(clock*.12)*24,10,Math.sin(clock*.12)*24);cam.lookAt(0,1.5,0)}
- else if(!paused&&!shopOpen)sim(dt);
+ else if(!paused&&!shopOpen){let r=real;while(r>1e-4){const q=Math.min(r,.034);sim(q);r-=q}}
  if(!$('shop').classList.contains('on'))shopOpen=0;
  document.body.classList.toggle('lobby',state=='menu');
  vmUpdate(dt);if(state=='menu'&&!shopOpen)VM.visible=false;hud();rd.render(sc,cam)}
